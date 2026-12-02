@@ -1,13 +1,13 @@
 {
   "name": "Saints Radio",
   "short_name": "Saints Radio",
-  "description": "Electronic sounds by St.Michael",
+  "description": "Electronic sounds by St. Michael. Explore releases and listen to Saints Radio.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e9e5da",
-  "theme_color": "#292e27",
+  "background_color": "#090a0d",
+  "theme_color": "#090a0d",
   "icons": [
     {
       "src": "./app-icon-192.png?v=2",

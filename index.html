@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#292e27"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saints Radio"><link rel="apple-touch-icon" href="./app-icon-180.png?v=2">
-<title>Saints Radio — St.Michael</title>
-<meta name="description" content="A little listening room for the electronic sounds of St.Michael. Pick a tape, press play, stay awhile.">
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#090a0d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saints Radio"><link rel="apple-touch-icon" href="./app-icon-180.png?v=2">
+<title>St. Michael — Saints Radio</title>
+<meta name="description" content="Electronic sounds by St. Michael. Explore releases and listen to Saints Radio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23272b24'/%3E%3Ccircle cx='10' cy='16' r='5' fill='%23e5dfcf'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23e5dfcf'/%3E%3C/svg%3E">
 <style>
 :root{--paper:#e9e5da;--ink:#292e27;--muted:#686b60;--line:#c7c7b9;--accent:#59664b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.3' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button:disabled{cursor:default;opacity:.4}main{max-width:900px;margin:auto;padding:42px 28px 28px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}h1{font-family:Georgia,serif;font-size:30px;font-weight:normal;letter-spacing:-1px;margin:0}.mono{font-family:'Courier New',monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase}header p{margin:6px 0 0;color:var(--muted)}.edition{color:var(--muted)}.player{max-width:450px;margin:48px auto 40px;text-align:center}.eyebrow{color:var(--muted);margin-bottom:22px}.deck{position:relative;padding:22px 22px 17px;border-radius:12px;background:linear-gradient(145deg,#3a3f35,#252b25);box-shadow:0 15px 25px #292e2720,inset 0 1px 1px #ffffff40;border:1px solid #20271f;overflow:hidden}.tape{width:100%;display:block;filter:drop-shadow(0 4px 4px #0005);transition:transform .25s,opacity .25s}.deck.swapping .tape{transform:translateY(-125%) rotate(-3deg);opacity:0}.reel{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite;animation-play-state:paused}.playing .reel{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}.hardware{display:flex;justify-content:space-between;color:#acae9f;font-size:11px;margin-top:13px;letter-spacing:2px}.lamp{display:inline-block;width:5px;height:5px;background:#888b77;border-radius:50%;margin-right:6px}.playing .lamp{background:#b8cc8d;box-shadow:0 0 7px #b8cc8d}.now{margin:25px 0 5px;font-size:19px;font-family:Georgia,serif}.albumname{color:var(--muted);font-size:13px;margin:0 0 22px}.progress{display:flex;gap:12px;align-items:center;color:var(--muted);font-family:monospace;font-size:12px}input[type=range]{accent-color:var(--accent);height:18px;min-width:0;cursor:pointer}.progress input{flex:1;width:100%}.controls{display:flex;justify-content:center;align-items:center;gap:24px;margin:18px 0}.controls button{border:0;background:transparent;width:40px;height:40px;font-size:20px}.controls .play{background:var(--ink);color:var(--paper);border-radius:50%;width:51px;height:51px}.repeat{display:block;margin:0 auto 16px;padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:transparent;font-size:13px}.repeat[aria-pressed=true]{color:var(--paper);background:var(--accent);border-color:var(--accent)}.preferences{display:flex;justify-content:center;align-items:center;gap:20px;color:var(--muted);font-size:12px}.preferences label{display:flex;align-items:center;gap:6px}.preferences input[type=range]{width:65px}.preferences input[type=checkbox]{accent-color:var(--accent)}.status{font-size:13px;color:var(--muted);min-height:18px;margin:17px 0 0}.sectionheading{gap:12px;flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:20px 0}h2{font-weight:normal;font-size:14px;margin:0}.albums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.album{background:none;border:0;text-align:left;padding:0}.cover{aspect-ratio:1;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:#59664b;color:#eceadb;border:3px solid transparent;transition:transform .2s}.album:hover .cover{transform:translateY(-4px)}.album[aria-pressed=true] .cover{outline:1px solid var(--ink);outline-offset:4px}.cover .name{font:italic 24px/1.05 Georgia,serif;max-width:130px}.cover .number{font:12px monospace;opacity:.75}.cover .rule{width:100%;height:1px;background:currentColor;opacity:.4}.cover-1{background:#505c52}.cover-2{background:#b7a985;color:#34392e}.cover-3{background:#4f535f}.albumtitle{display:block;font-size:14px;margin-top:13px}.albumtype{display:block;font-size:12px;color:var(--muted);margin-top:5px}.tracks{margin:27px 0 34px}.track{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;display:flex;align-items:center;gap:18px;padding:16px 10px;text-align:left;font-size:14px}.track:hover,.track[aria-pressed=true]{background:#d8dbcf}.tracknum{color:var(--muted);font:12px monospace}.tracktitle{flex:1}.badge{font:11px monospace;color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}footer span:last-child{font-family:Georgia,serif;font-style:italic}@media(max-width:600px){main{padding:27px 20px}.edition{display:none}.player{margin-top:35px}.albums{grid-template-columns:repeat(2,1fr);gap:20px}.cover .name{font-size:27px}.deck{padding:15px}.preferences{gap:12px}footer{gap:20px}h1{font-size:28px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
@@ -16,44 +16,106 @@
 header{flex-direction:column;justify-content:center;text-align:center;gap:14px}header .edition{font-size:10px;letter-spacing:1px}
 .mini-cassette{aspect-ratio:auto;padding:0;border:0;border-radius:10px;background:transparent;box-shadow:0 7px 10px #292e2720;line-height:0}.mini-cassette svg{display:block;width:100%;height:auto;aspect-ratio:8/5;overflow:visible}.album{min-width:0}.mini-cassette .name{font-style:normal}@media(max-width:600px){.mini-cassette{padding:0;border-radius:6px}}
 .release-date{margin:9px 0 12px;color:var(--muted);font:11px/1.5 'Courier New',monospace;letter-spacing:.5px}
+
+/* Apple Music-inspired artist profile redesign */
+:root{--paper:#090a0d;--ink:#f5f4f0;--muted:#a1a2a8;--line:rgba(255,255,255,.12);--accent:#c6aa75;--glass:rgba(255,255,255,.065);--glass-border:rgba(255,255,255,.12)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:#090a0d;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em}
+body:before{opacity:.055}
+.site-shell{max-width:1120px;margin:0 auto;padding:0 42px 38px}
+.topbar{height:76px;display:flex;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;border-bottom:1px solid var(--line);gap:20px;padding:0}
+.brand-lockup{display:flex;align-items:center;gap:11px;color:#f7f5ef;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.16em}
+.brand-symbol{display:grid;place-items:center;width:29px;height:29px;border:1px solid rgba(213,190,145,.55);border-radius:50%;font:italic 19px Georgia,serif;color:#d7c096}
+.top-links{display:flex;gap:27px}.top-links a,.section-tabs a{color:#aeb0b6;text-decoration:none;font-size:13px;transition:color .2s}.top-links a:hover,.section-tabs a:hover{color:#fff}
+.topbar-edition{font:10px "Courier New",monospace;letter-spacing:.13em;color:#777a82}
+.artist-hero{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:390px;margin:26px 0 0;padding:55px 6.5%;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:25px;background:radial-gradient(ellipse at 76% 48%,rgba(145,116,75,.19),transparent 35%),linear-gradient(115deg,#1a1b20 0%,#111217 55%,#171611 100%)}
+.hero-glow{position:absolute;width:450px;height:450px;right:7%;top:-35%;background:radial-gradient(circle,rgba(190,159,105,.13),transparent 68%);filter:blur(14px);pointer-events:none}
+.hero-copy{position:relative;z-index:1;max-width:560px}.eyebrow{font:10px "Courier New",monospace;letter-spacing:.16em;color:#aaa9a3;margin:0 0 16px}
+.artist-hero h1{font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-.065em;font-weight:650;margin:0;color:#f5f3ed}
+.artist-subtitle{font-size:15px;color:#b7b7ba;margin:18px 0 25px;max-width:380px;line-height:1.55}
+.hero-actions{display:flex;gap:10px}.hero-actions button{border-radius:999px;padding:11px 20px;font-size:13px;font-weight:650;border:1px solid rgba(255,255,255,.18)}
+.hero-play{background:#f1eee7;color:#17181b}.hero-play span{font-size:10px;margin-right:6px}.hero-shuffle{background:rgba(255,255,255,.08);color:#f4f2ec;backdrop-filter:blur(18px)}
+.artist-meta{font-size:10px;letter-spacing:.12em;color:#92939a;margin:24px 0 0}.artist-meta span{padding:0 7px;color:#c4a979}
+.artist-art{position:relative;z-index:1;flex:0 0 310px;height:270px;display:grid;place-items:center}.art-monogram{font:italic 150px/.8 Georgia,serif;letter-spacing:-.12em;padding-right:18px;color:#d8c6a3;text-shadow:0 10px 55px rgba(201,165,105,.2);opacity:.92}
+.art-orbit{position:absolute;border:1px solid rgba(214,189,145,.22);border-radius:50%;transform:rotate(-24deg)}.orbit-one{width:280px;height:165px}.orbit-two{width:220px;height:260px;transform:rotate(32deg);border-color:rgba(255,255,255,.09)}
+.art-caption{position:absolute;bottom:8px;right:0;text-align:right;font-size:8px;line-height:1.7;letter-spacing:.16em;color:#99938a}
+.section-tabs{display:flex;gap:29px;align-items:center;height:63px;border-bottom:1px solid var(--line);padding:0 5px}.section-tabs a{height:100%;display:flex;align-items:center;position:relative}.section-tabs a.active{color:#fff}.section-tabs a.active:after{content:"";height:2px;position:absolute;bottom:0;left:0;right:0;background:#d3b783;border-radius:3px}
+.player{max-width:none;margin:34px 0 52px;padding:25px 28px 21px;text-align:left;border:1px solid var(--glass-border);border-radius:21px;background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 20px 60px rgba(0,0,0,.2);backdrop-filter:blur(24px)}
+.player-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}.player-heading .eyebrow{margin:0 0 7px}.player-heading h2{font-size:19px;font-weight:650;letter-spacing:-.035em}.live-indicator{font:9px "Courier New",monospace;letter-spacing:.12em;color:#9d9da2}.live-indicator i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#bba16f;margin-right:7px;box-shadow:0 0 10px #bba16f}
+.deck{display:flex;align-items:center;justify-content:flex-start;min-height:110px;padding:20px 22px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:radial-gradient(ellipse at 12% 50%,rgba(196,165,111,.14),transparent 40%),rgba(0,0,0,.2);box-shadow:none;overflow:hidden}
+.player-visual{display:flex;align-items:center;gap:18px}.visual-disc{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#25262b 0 3px,#303137 4px 5px);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 18px #0006}.visual-disc span{width:13px;height:13px;border-radius:50%;background:#c4a777;border:3px solid #39352d}
+.visual-copy{display:flex;flex-direction:column;gap:6px}.visual-copy .mono{font-size:9px;letter-spacing:.15em;color:#9a9ba1}.visual-copy strong{font:22px Georgia,serif;color:#f0ece3}.visual-artist{font-size:12px;color:#a4a5aa}
+.now{font-size:15px;font-weight:600;font-family:inherit;margin:18px 0 4px}.release-date{margin:0 0 9px;font:11px "Courier New",monospace;color:#96979e}.albumname{font-size:12px;color:#a8a9af;margin:0 0 17px}
+.progress{gap:13px;color:#92939a;font-size:11px}.progress input{accent-color:#d3b783}.controls{justify-content:flex-start;gap:20px;margin:8px 0 13px}.controls button{color:#e6e3dc;width:36px;height:36px}.controls .play{width:43px;height:43px;background:#f0ede6;color:#16171a}.controls svg{width:19px;height:19px}
+.player-options{display:flex;align-items:center;gap:20px}.repeat{margin:0;padding:7px 11px;color:#b8b8bd;border-color:rgba(255,255,255,.15);border-radius:999px;font-size:11px}.repeat[aria-pressed=true]{background:rgba(207,180,132,.18);border-color:rgba(207,180,132,.5);color:#e5d1ad}.preferences{justify-content:flex-start;gap:17px;color:#a2a3a8}.preferences input[type=range]{accent-color:#d3b783}.preferences input[type=checkbox]{accent-color:#c5a979}.status{margin:13px 0 0;color:#999aa0;font-size:11px;min-height:15px}
+.catalog-section{margin:0 0 48px}.sectionheading{border:0;padding:0 0 19px;align-items:end}.sectionheading .eyebrow{margin:0 0 7px}.sectionheading h2{font-size:26px;font-weight:650;letter-spacing:-.04em}.catalog-count{font-size:9px;letter-spacing:.13em;color:#85868d}
+.albums{grid-template-columns:repeat(2,minmax(0,1fr));max-width:690px;margin:0;gap:22px}.album{padding:0;min-width:0}.mini-cassette{position:relative;display:flex;aspect-ratio:1.85;align-items:flex-end;padding:19px 20px;border:1px solid rgba(255,255,255,.11);border-radius:15px;background:radial-gradient(ellipse at 80% 10%,rgba(208,179,129,.2),transparent 48%),linear-gradient(135deg,#24252b,#17181d 70%,#25221d);box-shadow:inset 0 1px rgba(255,255,255,.05);overflow:hidden;line-height:normal;transition:transform .25s,border-color .25s}
+.mini-cassette:before{content:"";position:absolute;width:110px;height:110px;right:22px;top:50%;transform:translateY(-50%);border:1px solid rgba(215,190,148,.23);border-radius:50%;box-shadow:0 0 0 12px rgba(255,255,255,.018),0 0 0 26px rgba(255,255,255,.018)}
+.mini-cassette:after{content:attr(data-title);position:relative;z-index:1;max-width:75%;font:clamp(19px,2.5vw,27px)/1.08 Georgia,serif;color:#f1eee7;letter-spacing:-.025em}
+.mini-cassette svg{display:none!important}.album:hover .mini-cassette{transform:translateY(-3px);border-color:rgba(218,190,144,.4)}.album[aria-pressed=true] .mini-cassette{outline:1px solid #c8aa79;outline-offset:3px}
+.albumtitle{font-size:14px;font-weight:600;margin-top:12px;color:#f0efeb}.albumtype{font-size:11px;color:#96979d;margin-top:5px}
+.tracks{margin:0;max-width:760px}.track{border-bottom:1px solid rgba(255,255,255,.09);padding:13px 12px;color:#eeede9;border-radius:7px;gap:17px;font-size:13px}.track:hover,.track[aria-pressed=true]{background:rgba(255,255,255,.065)}.tracknum{color:#85868e}.tracktitle{font-weight:500}.badge{font-size:9px;color:#85868e;letter-spacing:.08em}
+footer{border-color:var(--line);color:#83848b;padding-top:20px;font-size:11px}footer span:last-child{font:italic 14px Georgia,serif}
+.install-card{background:rgba(28,29,34,.96);color:#f2f0ea;border-color:rgba(255,255,255,.14);backdrop-filter:blur(22px)}
+.install-card p{color:#c4c3c0}.install-action{background:#f0ede6;color:#17181b}.install-close{color:#f0ede6}
+@media(max-width:760px){.site-shell{padding:0 22px 30px}.topbar{height:65px}.topbar-edition{display:none}.top-links{gap:17px}.artist-hero{min-height:360px;padding:42px 7%;margin-top:18px}.artist-art{flex-basis:190px;height:220px;margin-right:-20px}.art-monogram{font-size:112px}.orbit-one{width:190px;height:120px}.orbit-two{width:160px;height:200px}.art-caption{font-size:7px}.player{padding:21px 19px}.albums{gap:17px}.mini-cassette{padding:14px}.mini-cassette:before{width:80px;height:80px;right:12px}.mini-cassette:after{font-size:clamp(16px,3vw,23px)}}
+@media(max-width:540px){.site-shell{padding:0 16px 26px}.topbar{gap:8px}.brand-lockup{font-size:10px;gap:8px}.brand-symbol{width:25px;height:25px}.top-links{gap:12px}.top-links a{font-size:11px}.artist-hero{min-height:340px;padding:34px 23px;border-radius:19px}.artist-hero h1{font-size:53px}.artist-subtitle{font-size:13px;max-width:250px}.artist-art{position:absolute;right:-48px;bottom:4px;opacity:.45;flex-basis:auto;width:210px;height:190px}.art-monogram{font-size:110px}.hero-copy{max-width:100%}.artist-meta{font-size:9px}.section-tabs{height:55px;gap:23px}.player{margin:25px 0 42px;padding:18px 15px;border-radius:17px}.player-heading h2{font-size:17px}.live-indicator{font-size:8px}.deck{min-height:94px;padding:14px}.visual-disc{width:54px;height:54px}.visual-copy strong{font-size:19px}.player-options{align-items:flex-start;flex-direction:column;gap:12px}.preferences{gap:13px;font-size:11px}.preferences input[type=range]{width:55px}.sectionheading h2{font-size:23px}.catalog-count{font-size:8px}.albums{gap:17px 12px}.mini-cassette{aspect-ratio:1.35;padding:12px;border-radius:11px}.mini-cassette:before{width:62px;height:62px;right:8px}.mini-cassette:after{font-size:17px;max-width:86%}.albumtitle{font-size:12px}.albumtype{font-size:10px}.track{padding:13px 7px;gap:12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mini-cassette,.top-links a{transition:none}}
+
 </style>
 </head>
-<body><main>
-<header><div><h1>Saints Radio</h1><p class="mono">Electronic sounds by St.Michael</p></div><span class="edition mono">Independent frequencies / 001</span></header>
-<section class="player" aria-label="Music player"><div class="eyebrow mono">A little listening room</div>
-<div class="deck" id="deck">
-<svg class="tape" viewBox="0 0 400 250" role="img" aria-label="Cassette tape for the selected album">
-<rect x="5" y="5" width="390" height="240" rx="15" fill="#c9c4b3" stroke="#a29f91" stroke-width="2"/>
-<rect x="21" y="22" width="358" height="155" rx="8" fill="#59664b" id="tapeColor"/>
-<text x="37" y="47" fill="#eceadb" font-family="monospace" font-size="10" letter-spacing="2">ST.MICHAEL / SAINTS RADIO</text>
-<text id="tapeTitle" x="37" y="76" fill="#eceadb" font-family="Georgia,serif" font-size="20">Ballad of the Soul</text>
-<path d="M35 87H365" stroke="#eceadb" opacity=".5"/>
-<rect x="60" y="100" width="280" height="63" rx="31" fill="#252c23" stroke="#c9c4b3" stroke-width="5"/>
-<rect x="137" y="113" width="126" height="37" rx="3" fill="#9b977f"/>
-<path d="M141 125H259M141 130H259M141 135H259" stroke="#494d3c"/>
-<g class="reel"><circle cx="99" cy="131" r="26" fill="#c9c4b3"/><circle cx="99" cy="131" r="14" fill="#34392d"/><path d="M99 113v10M99 139v10M81 131h10M107 131h10M86 118l7 7M105 137l7 7M86 144l7-7M105 125l7-7" stroke="#c9c4b3" stroke-width="5"/></g>
-<g class="reel"><circle cx="301" cy="131" r="26" fill="#c9c4b3"/><circle cx="301" cy="131" r="14" fill="#34392d"/><path d="M301 113v10M301 139v10M283 131h10M309 131h10M288 118l7 7M307 137l7 7M288 144l7-7M307 125l7-7" stroke="#c9c4b3" stroke-width="5"/></g>
-<text x="33" y="165" fill="#eceadb" font-family="monospace" font-size="13">A</text><text x="345" y="165" fill="#eceadb" font-family="monospace" font-size="10">90</text>
-<path d="M107 192h186l20 43H87z" fill="#b1ad9b" stroke="#979581"/>
-<circle cx="133" cy="213" r="7" fill="#393e32"/><circle cx="267" cy="213" r="7" fill="#393e32"/><circle cx="165" cy="218" r="4" fill="#393e32"/><circle cx="235" cy="218" r="4" fill="#393e32"/>
-<g fill="#757866"><circle cx="18" cy="18" r="3"/><circle cx="382" cy="18" r="3"/><circle cx="18" cy="232" r="3"/><circle cx="382" cy="232" r="3"/></g>
-</svg><div class="hardware mono"><span><i class="lamp"></i>Stereo</span><span>SR—01 / Tape deck</span></div></div>
-<p class="now" id="albumname">Ballad of the Soul</p><p class="release-date"><time id="releaseDate" datetime="2026-10-02">Released October 2, 2026</time></p><p class="albumname" id="now">Select a track</p>
-<div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Playback position" disabled><span id="duration">—:—</span></div>
-<div class="controls"><button id="previous" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h3v14H5zM19 5v14L8 12z"/></svg></button><button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4.5v15l12-7.5z"/></svg></button><button id="next" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 5h3v14h-3zM5 5v14l11-7z"/></svg></button></div>
-<button id="repeat" class="repeat" aria-pressed="false" aria-label="Repeat off. Click to repeat album.">↻ Repeat off</button>
-<div class="preferences"><label>Volume <input id="volume" type="range" min="0" max="1" step=".01" value=".8"></label><label><input id="effects" type="checkbox" checked> Tape sounds</label></div>
-<p id="status" class="status" role="status">Pick a tape. Stay awhile.</p><audio id="audio" preload="metadata"></audio>
-</section>
-<section aria-label="Album collection"><div class="sectionheading"><h2 class="mono">The tape collection</h2><span class="mono" style="color:var(--muted)">02 tapes</span></div><div id="albums" class="albums"></div><div id="tracks" class="tracks" aria-label="Tracklist"></div></section>
-<footer><span>Saints Radio · St.Michael<br><button class="install-link" id="install-link" hidden>Add to Home Screen</button></span><span>Made to be listened to.</span></footer>
+<body>
+<main class="site-shell">
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="brand-lockup" href="#top" aria-label="Saints Radio home"><span class="brand-symbol">S</span><span>SAINTS RADIO</span></a>
+    <div class="top-links"><a href="#overview">Overview</a><a href="#albums-section">Albums</a><a href="#tracks-section">Tracks</a></div>
+    <span class="topbar-edition">INDEPENDENT ARTIST PROFILE</span>
+  </nav>
+  <section class="artist-hero" id="top">
+    <div class="hero-glow"></div>
+    <div class="hero-copy" id="overview">
+      <p class="eyebrow mono">ELECTRONIC MUSIC / INDEPENDENT</p>
+      <h1>St. Michael</h1>
+      <p class="artist-subtitle">Electronic sounds, collected and released independently.</p>
+      <div class="hero-actions">
+        <button class="hero-play" id="hero-play" type="button"><span aria-hidden="true">▶</span> Play</button>
+        <button class="hero-shuffle" id="hero-shuffle" type="button"><span aria-hidden="true">⌘</span> Shuffle</button>
+      </div>
+      <p class="artist-meta mono">2 RELEASES <span>·</span> 29 TRACKS</p>
+    </div>
+    <div class="artist-art" aria-hidden="true">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-monogram">SM</div><div class="art-caption mono">ST. MICHAEL<br>SAINTS RADIO / 001</div>
+    </div>
+  </section>
+  <div class="section-tabs" role="navigation" aria-label="Artist sections">
+    <a class="active" href="#overview">Overview</a><a href="#albums-section">Albums</a><a href="#tracks-section">Tracks</a>
+  </div>
+  <section class="player" aria-label="Music player">
+    <div class="player-heading"><div><p class="eyebrow mono">NOW PLAYING</p><h2>Listen to St. Michael</h2></div><span class="live-indicator"><i></i> SAINTS RADIO</span></div>
+    <div class="deck" id="deck">
+      <div class="player-visual"><div class="visual-disc"><span></span></div><div class="visual-copy"><span class="mono">SELECTED RELEASE</span><strong id="visual-release">Ballad of the Soul</strong><span class="visual-artist">St. Michael</span></div></div>
+      <span id="tapeTitle" hidden>Ballad of the Soul</span><span id="tapeColor" hidden></span>
+    </div>
+    <p class="now" id="albumname">Ballad of the Soul</p>
+    <p class="release-date"><time id="releaseDate" datetime="2026-10-02">Released October 2, 2026</time></p>
+    <p class="albumname" id="now">Select a track</p>
+    <div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Playback position" disabled><span id="duration">—:—</span></div>
+    <div class="controls"><button id="previous" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h3v14H5zM19 5v14L8 12z"/></svg></button><button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4.5v15l12-7.5z"/></svg></button><button id="next" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 5h3v14h-3zM5 5v14l11-7z"/></svg></button></div>
+    <div class="player-options"><button id="repeat" class="repeat" aria-pressed="false" aria-label="Repeat off. Click to repeat album.">↻ Repeat off</button><div class="preferences"><label>Volume <input id="volume" type="range" min="0" max="1" step=".01" value=".8"></label><label><input id="effects" type="checkbox" checked> Tape sounds</label></div></div>
+    <p id="status" class="status" role="status">Choose a release and press play.</p><audio id="audio" preload="metadata"></audio>
+  </section>
+  <section class="catalog-section" id="albums-section" aria-label="Discography">
+    <div class="sectionheading"><div><p class="eyebrow mono">THE DISCOGRAPHY</p><h2>Albums</h2></div><span class="catalog-count mono">02 RELEASES</span></div>
+    <div id="albums" class="albums"></div>
+  </section>
+  <section class="catalog-section tracks-section" id="tracks-section" aria-label="Tracklist">
+    <div class="sectionheading"><div><p class="eyebrow mono">IN THIS RELEASE</p><h2>Tracks</h2></div><span class="catalog-count mono">SELECT A TRACK TO PLAY</span></div>
+    <div id="tracks" class="tracks"></div>
+  </section>
+  <footer><span>Saints Radio · St. Michael<br><button class="install-link" id="install-link" hidden>Add to Home Screen</button></span><span>Independent frequencies.</span></footer>
 </main>
-<aside id="install-card" class="install-card" aria-labelledby="install-title" hidden>
-<button id="install-close" class="install-close" aria-label="Dismiss installation suggestion">×</button>
-<h2 id="install-title">Keep Saints Radio close.</h2>
-<p id="install-copy">Add it to your Home Screen for a little listening room of your own.</p>
-<button id="install-action" class="install-action">Add to Home Screen</button>
-</aside>
+<aside id="install-card" class="install-card" aria-labelledby="install-title" hidden><button id="install-close" class="install-close" aria-label="Dismiss installation suggestion">×</button><h2 id="install-title">Keep Saints Radio close.</h2><p id="install-copy">Add it to your Home Screen for a little listening room of your own.</p><button id="install-action" class="install-action">Add to Home Screen</button></aside>
 <script>
 // Replace placeholder track titles and add an audio path, e.g. src: 'audio/song.mp3'.
 const albums=[
@@ -207,10 +269,10 @@ function render(){
 <text x="33" y="165" fill="#eceadb" font-family="monospace" font-size="13">A</text><text x="345" y="165" fill="#eceadb" font-family="monospace" font-size="10">90</text>
 <path d="M107 192h186l20 43H87z" fill="#b1ad9b" stroke="#979581"/><g fill="#393e32"><circle cx="133" cy="213" r="7"/><circle cx="267" cy="213" r="7"/><circle cx="165" cy="218" r="4"/><circle cx="235" cy="218" r="4"/></g>
 <g fill="#757866"><circle cx="18" cy="18" r="3"/><circle cx="382" cy="18" r="3"/><circle cx="18" cy="232" r="3"/><circle cx="382" cy="232" r="3"/></g>
-</svg></span><span class="albumtitle"></span><span class="albumtype"></span>`;button.querySelector('.name').textContent=album.title;button.querySelector('.albumtitle').textContent=album.title;button.querySelector('.albumtype').textContent=album.type;button.onclick=()=>selectAlbum(i);return button}));
+</svg></span><span class="albumtitle"></span><span class="albumtype"></span>`;button.querySelector('.mini-cassette').setAttribute('data-title',album.title);button.querySelector('.name').textContent=album.title;button.querySelector('.albumtitle').textContent=album.title;button.querySelector('.albumtype').textContent=album.type;button.onclick=()=>selectAlbum(i);return button}));
  $('tracks').replaceChildren(...albums[albumIndex].tracks.map((track,i)=>{const button=document.createElement('button');button.className='track';button.setAttribute('aria-pressed',i===trackIndex);button.innerHTML=`<span class="tracknum">${String(i+1).padStart(2,'0')}</span><span class="tracktitle"></span><span class="badge"></span>`;button.querySelector('.tracktitle').textContent=track.title;button.querySelector('.badge').textContent=track.src?'PLAY':'NO AUDIO YET';button.onclick=()=>selectTrack(i);return button}));
  const release=albums[albumIndex].releaseDate;$('releaseDate').dateTime=release;$('releaseDate').textContent='Released '+new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release+'T00:00:00Z'));
- $('albumname').textContent=albums[albumIndex].title;$('tapeTitle').textContent=albums[albumIndex].title;$('tapeColor').setAttribute('fill',albums[albumIndex].color);
+ $('albumname').textContent=albums[albumIndex].title;$('visual-release').textContent=albums[albumIndex].title;$('tapeTitle').textContent=albums[albumIndex].title;$('tapeColor').setAttribute('fill',albums[albumIndex].color);
 }
 async function sound(action='stop'){
  if(!$('effects').checked)return;
@@ -263,6 +325,7 @@ async function start(){
  }catch{$('status').textContent='Couldn’t play this track. Try again.'}
  finally{starting=false}
 }
+$('hero-play').onclick=()=>$('play').click();$('hero-shuffle').onclick=()=>{const available=albums[albumIndex].tracks.map((t,i)=>t.src?i:-1).filter(i=>i>=0);if(available.length){const pick=available[Math.floor(Math.random()*available.length)];selectTrack(pick)}};
 $('play').onclick=()=>{if(swapping||starting)return;if(trackIndex<0){selectTrack(0);return}if(!albums[albumIndex].tracks[trackIndex].src){$('status').textContent='We’ll add the first test track soon.';return}if(audio.paused)start();else audio.pause()};
 $('previous').onclick=()=>selectTrack(Math.max(0,trackIndex-1));$('next').onclick=()=>selectTrack((trackIndex+1)%albums[albumIndex].tracks.length);
 $('volume').oninput=e=>audio.volume=Number(e.target.value);$('seek').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/100};
