@@ -62,6 +62,99 @@ footer{border-color:var(--line);color:#83848b;padding-top:20px;font-size:11px}fo
 @media(max-width:540px){.site-shell{padding:0 16px 26px}.topbar{gap:8px}.brand-lockup{font-size:10px;gap:8px}.brand-symbol{width:25px;height:25px}.top-links{gap:12px}.top-links a{font-size:11px}.artist-hero{min-height:340px;padding:34px 23px;border-radius:19px}.artist-hero h1{font-size:53px}.artist-subtitle{font-size:13px;max-width:250px}.artist-art{position:absolute;right:-48px;bottom:4px;opacity:.45;flex-basis:auto;width:210px;height:190px}.art-monogram{font-size:110px}.hero-copy{max-width:100%}.artist-meta{font-size:9px}.section-tabs{height:55px;gap:23px}.player{margin:25px 0 42px;padding:18px 15px;border-radius:17px}.player-heading h2{font-size:17px}.live-indicator{font-size:8px}.deck{min-height:94px;padding:14px}.visual-disc{width:54px;height:54px}.visual-copy strong{font-size:19px}.player-options{align-items:flex-start;flex-direction:column;gap:12px}.preferences{gap:13px;font-size:11px}.preferences input[type=range]{width:55px}.sectionheading h2{font-size:23px}.catalog-count{font-size:8px}.albums{gap:17px 12px}.mini-cassette{aspect-ratio:1.35;padding:12px;border-radius:11px}.mini-cassette:before{width:62px;height:62px;right:8px}.mini-cassette:after{font-size:17px;max-width:86%}.albumtitle{font-size:12px}.albumtype{font-size:10px}.track{padding:13px 7px;gap:12px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mini-cassette,.top-links a{transition:none}}
 
+
+/* Visual direction pass: image-led Apple Music artist profile */
+.site-shell{max-width:1320px;padding:0 38px 48px}
+.topbar{height:70px;border-bottom-color:rgba(255,255,255,.09)}
+.brand-lockup{font-size:11px;letter-spacing:.19em}
+.brand-symbol{border:0;background:linear-gradient(145deg,#cdb487,#806a48);color:#141416;font-weight:700}
+.top-links a{font-size:12px;color:#b8b8bd}
+.artist-hero{isolation:isolate;display:flex;align-items:flex-end;min-height:520px;margin:22px 0 0;padding:0 5.5% 54px;border:0;border-radius:22px;overflow:hidden;background:#151519}
+.artist-hero:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,rgba(5,6,9,.82) 0%,rgba(5,6,9,.38) 48%,rgba(5,6,9,.08) 100%),linear-gradient(0deg,rgba(5,6,9,.82) 0%,transparent 62%);pointer-events:none}
+.hero-glow{display:none}
+.artist-collage{position:absolute;z-index:-1;inset:0;display:grid;grid-template-columns:1.1fr .8fr 1fr .85fr;gap:5px;overflow:hidden;transform:scale(1.015);background:#101115}
+.collage-panel{position:relative;overflow:hidden;isolation:isolate;background:#24232a}
+.collage-panel:before,.collage-panel:after{content:"";position:absolute;display:block}
+.collage-panel i,.collage-panel b{position:absolute;display:block;font-style:normal}
+.collage-one{background:radial-gradient(ellipse at 54% 34%,#b49b75 0 4%,transparent 5%),radial-gradient(ellipse at 52% 40%,#615343 0 17%,transparent 18%),linear-gradient(155deg,#25252a 0%,#78664f 46%,#17181e 100%)}
+.collage-one:before{width:75%;height:115%;left:8%;top:-9%;border-radius:48% 48% 8% 8%;background:linear-gradient(110deg,rgba(218,201,168,.28),rgba(16,17,22,.7));filter:blur(2px);transform:rotate(-13deg)}
+.collage-one:after{width:52%;height:52%;left:25%;top:19%;border:1px solid rgba(229,209,169,.35);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 0 42px rgba(255,255,255,.025)}
+.collage-two{background:radial-gradient(ellipse at 48% 38%,#d2b98e 0 2%,#77664f 3% 10%,transparent 34%),linear-gradient(145deg,#10141a,#4e5156 48%,#17171c)}
+.collage-two:before{width:130%;height:45%;left:-14%;top:30%;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(208,187,149,.38),transparent);filter:blur(17px);transform:rotate(-30deg)}
+.collage-two:after{width:65%;height:90%;left:15%;top:12%;border-left:1px solid rgba(233,219,193,.28);border-right:1px solid rgba(233,219,193,.14);transform:rotate(22deg)}
+.collage-three{background:radial-gradient(ellipse at 65% 40%,rgba(199,169,119,.8),transparent 28%),linear-gradient(155deg,#333039,#181a20 60%,#6d5842)}
+.collage-three:before{width:78%;height:78%;left:11%;top:10%;border:1px solid rgba(235,215,181,.35);border-radius:50%;box-shadow:inset 0 0 50px rgba(204,177,132,.12),0 0 0 15px rgba(255,255,255,.025)}
+.collage-three:after{width:45%;height:120%;left:27%;top:-10%;background:linear-gradient(90deg,transparent,rgba(229,215,190,.13),transparent);transform:rotate(27deg);filter:blur(9px)}
+.collage-four{background:radial-gradient(ellipse at 38% 55%,#82745f,transparent 38%),linear-gradient(135deg,#11151a,#37343a 50%,#16171c)}
+.collage-four:before{width:100%;height:65%;left:0;top:18%;background:repeating-linear-gradient(135deg,transparent 0 18px,rgba(225,209,181,.08) 19px 20px);transform:scale(1.3)}
+.collage-four:after{width:70%;height:70%;left:15%;top:15%;border:1px solid rgba(222,202,168,.2);border-radius:50%}
+.collage-one i{width:36%;height:65%;left:34%;top:20%;border-radius:48% 48% 8% 8%;background:linear-gradient(130deg,rgba(221,205,175,.22),rgba(20,21,25,.65));filter:blur(7px)}
+.collage-two i{width:54%;height:54%;left:22%;top:24%;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(230,213,180,.65),rgba(111,91,67,.16) 38%,transparent 70%);filter:blur(4px)}
+.collage-three i{width:50%;height:80%;left:25%;top:12%;background:linear-gradient(90deg,transparent,rgba(227,207,170,.18),transparent);transform:rotate(25deg);filter:blur(8px)}
+.collage-four i{width:58%;height:58%;left:20%;top:22%;border-radius:50%;background:radial-gradient(circle,rgba(210,182,137,.23),transparent 70%);filter:blur(12px)}
+.collage-grain{position:absolute;inset:0;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E")}
+.hero-copy{max-width:650px;z-index:2}
+.artist-hero .eyebrow{color:#d2c2a4;font-size:10px;letter-spacing:.2em;margin-bottom:13px}
+.artist-hero h1{font-size:clamp(58px,8vw,104px);font-weight:700;letter-spacing:-.075em;line-height:.9;text-shadow:0 4px 30px rgba(0,0,0,.2)}
+.artist-subtitle{max-width:440px;color:rgba(247,245,239,.8);font-size:15px;margin:20px 0 23px}
+.hero-actions button{padding:12px 23px;font-size:13px}
+.hero-play{background:#f5f3ee;color:#151619;border-color:#f5f3ee}
+.hero-shuffle{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);backdrop-filter:blur(22px)}
+.artist-meta{color:rgba(242,239,231,.65);margin-top:22px}
+.artist-art{display:none}
+.section-tabs{height:58px;gap:30px;padding:0 4px}
+.player{margin:30px 0 56px;padding:22px 26px 18px;border-radius:17px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);box-shadow:0 18px 55px rgba(0,0,0,.16)}
+.player-heading{margin-bottom:13px}
+.player-heading h2{font-size:17px}
+.deck{min-height:78px;padding:12px 16px;background:rgba(255,255,255,.035);border-radius:11px}
+.visual-disc{width:49px;height:49px}
+.visual-copy strong{font-size:18px}
+.now{margin-top:13px}
+.controls{margin:4px 0 10px}
+.catalog-section{margin-bottom:52px}
+.sectionheading{padding-bottom:17px}
+.sectionheading h2{font-size:28px}
+.albums{display:flex;gap:19px;max-width:none;margin:0 -2px;padding:2px 2px 14px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.album{flex:0 0 clamp(190px,22vw,250px);scroll-snap-align:start}
+.mini-cassette{aspect-ratio:1!important;padding:0!important;border-radius:13px!important;align-items:flex-end!important;background-color:#222!important;box-shadow:inset 0 1px rgba(255,255,255,.1),0 12px 28px rgba(0,0,0,.2)!important}
+.mini-cassette:before{width:76%!important;height:76%!important;right:12%!important;top:10%!important;transform:none!important;border-radius:50%!important;border:1px solid rgba(231,211,176,.25)!important;box-shadow:0 0 0 14px rgba(255,255,255,.025),0 0 0 30px rgba(255,255,255,.02)!important}
+.mini-cassette:after{content:attr(data-title);position:absolute!important;left:17px!important;right:14px!important;bottom:17px!important;max-width:none!important;font:600 19px/1.1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.04em!important;color:#f7f4ed!important;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.album:nth-child(1) .mini-cassette{background:radial-gradient(ellipse at 66% 35%,rgba(218,190,146,.72),transparent 18%),radial-gradient(ellipse at 48% 45%,#665641,transparent 42%),linear-gradient(145deg,#24242a,#101116 72%,#514536)!important}
+.album:nth-child(2) .mini-cassette{background:radial-gradient(ellipse at 65% 32%,rgba(160,173,169,.55),transparent 22%),linear-gradient(135deg,#202a30,#56605e 45%,#16191e)!important}
+.album:nth-child(3) .mini-cassette{background:radial-gradient(circle at 55% 36%,rgba(205,176,128,.6),transparent 28%),linear-gradient(145deg,#29252a,#17181e 65%,#6b5540)!important}
+.album:nth-child(4) .mini-cassette{background:radial-gradient(ellipse at 35% 28%,rgba(166,174,181,.42),transparent 25%),linear-gradient(135deg,#171b24,#3e3b42 55%,#15161b)!important}
+.albumtitle{font-size:13px;margin-top:12px}
+.albumtype{font-size:11px}
+.tracks{max-width:900px}
+.track{min-height:54px;padding:12px 13px}
+.tracknum{width:18px;text-align:center}
+footer{margin-top:25px}
+@media(max-width:760px){
+ .site-shell{padding:0 22px 34px}
+ .artist-hero{min-height:470px;padding:0 6% 42px}
+ .artist-collage{grid-template-columns:1.1fr .8fr 1fr}
+ .collage-four{display:none}
+ .artist-hero h1{font-size:clamp(58px,10vw,84px)}
+ .album{flex-basis:220px}
+}
+@media(max-width:540px){
+ .site-shell{padding:0 15px 28px}
+ .artist-hero{min-height:430px;margin-top:14px;border-radius:16px;padding:0 22px 32px}
+ .artist-collage{grid-template-columns:1.2fr .8fr;gap:3px}
+ .collage-three,.collage-four{display:none}
+ .artist-hero:after{background:linear-gradient(90deg,rgba(5,6,9,.72),rgba(5,6,9,.15)),linear-gradient(0deg,rgba(5,6,9,.88),transparent 75%)}
+ .artist-hero h1{font-size:58px}
+ .artist-subtitle{font-size:13px;max-width:290px}
+ .artist-meta{font-size:9px}
+ .top-links{gap:10px}
+ .top-links a{font-size:10px}
+ .player{padding:17px 14px;margin:23px 0 42px}
+ .albums{margin-right:-15px;padding-right:15px}
+ .album{flex-basis:68vw;max-width:255px}
+ .sectionheading h2{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){.albums{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -83,9 +176,12 @@ footer{border-color:var(--line);color:#83848b;padding-top:20px;font-size:11px}fo
       </div>
       <p class="artist-meta mono">2 RELEASES <span>·</span> 29 TRACKS</p>
     </div>
-    <div class="artist-art" aria-hidden="true">
-      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-      <div class="art-monogram">SM</div><div class="art-caption mono">ST. MICHAEL<br>SAINTS RADIO / 001</div>
+    <div class="artist-collage" aria-hidden="true">
+      <div class="collage-panel collage-one"><i></i><b></b></div>
+      <div class="collage-panel collage-two"><i></i><b></b></div>
+      <div class="collage-panel collage-three"><i></i><b></b></div>
+      <div class="collage-panel collage-four"><i></i><b></b></div>
+      <div class="collage-grain"></div>
     </div>
   </section>
   <div class="section-tabs" role="navigation" aria-label="Artist sections">
