@@ -922,10 +922,10 @@ html,body,.site-shell,.catalog-section,.latest-pin,
       <img class="hero-logo" src="./saint-michael-logo.jpg" alt="Saint Michael emblem in antique gold with Arabic calligraphy">
       <div class="hero-actions" aria-label="Playback">
         <button class="hero-play" id="hero-play" type="button" aria-label="Play" title="Play">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.25a1 1 0 0 1 1.5-.87l9.5 5.5a1.3 1.3 0 0 1 0 2.24l-9.5 5.5A1 1 0 0 1 8 16.75V5.25Z"/></svg>
         </button>
         <button class="hero-shuffle" id="hero-shuffle" type="button" aria-label="Shuffle" title="Shuffle">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3h4v4h-1.8V6.1l-4.3 4.3-1.3-1.3 4.3-4.3H17V3ZM3 6h3.2c1.1 0 2.1.5 2.8 1.3l6.9 8.4c.3.3.7.5 1.1.5h1.2v-1.8H21v5h-5v-1.8h1.1c-1 0-2-.5-2.7-1.3L7.5 8c-.3-.3-.8-.5-1.3-.5H3V6Zm0 12h3.2c.5 0 1-.2 1.3-.6l2-2.4 1.3 1.3-2 2.4c-.7.8-1.7 1.3-2.8 1.3H3V18Zm14-1.8H21v5h-5v-1.8h1.2l-2.2-2.7 1.3-1.3 2.2 2.7V16.2Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 3h4v4h-2V6.41l-4.3 4.3-1.4-1.42 4.3-4.29H17V3ZM3 6h3.2c1.2 0 2.3.54 3.05 1.47l6.5 8.06c.37.46.92.72 1.5.72H19v-2h2v6h-6v-2h2.1c-1.18 0-2.3-.54-3.05-1.47l-6.5-8.06A1.9 1.9 0 0 0 6.2 8H3V6Zm0 10h3.2c.58 0 1.13-.26 1.5-.72l1.5-1.86 1.4 1.42-1.5 1.86A3.9 3.9 0 0 1 6.2 18H3v-2Zm14.3-1.3 1.4-1.4.3.37V13h2v6h-6v-2h2.1l.2-.3Z"/></svg>
         </button>
       </div>
     </div>
@@ -1354,4 +1354,68 @@ if('mediaSession' in navigator){
 @media(max-width:760px){
   .artist-hero .hero-play{width:58px!important;height:58px!important}
   .artist-hero .hero-shuffle{width:48px!important;height:48px!important}
+}
+
+
+/* Definitive hero icon-button geometry: fixed circles with icons contained inside */
+.artist-hero .hero-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  width:auto!important;
+  min-width:0!important;
+}
+.artist-hero .hero-actions button,
+.artist-hero .hero-actions .hero-play,
+.artist-hero .hero-actions .hero-shuffle{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:0!important;
+  aspect-ratio:1 / 1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  line-height:0!important;
+  font-size:0!important;
+}
+.artist-hero .hero-actions .hero-play{
+  width:58px!important;
+  height:58px!important;
+  background:#f4f3f0!important;
+  color:#111!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+}
+.artist-hero .hero-actions .hero-shuffle{
+  width:48px!important;
+  height:48px!important;
+  background:rgba(35,35,40,.58)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.52)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(170%)!important;
+  backdrop-filter:blur(20px) saturate(170%)!important;
+}
+.artist-hero .hero-actions button svg{
+  display:block!important;
+  width:22px!important;
+  height:22px!important;
+  min-width:22px!important;
+  max-width:22px!important;
+  min-height:22px!important;
+  max-height:22px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  fill:currentColor!important;
+  flex:none!important;
+}
+.artist-hero .hero-actions .hero-play svg{width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;min-height:25px!important;max-height:25px!important;margin-left:2px!important}
+.artist-hero .hero-actions button:active{transform:scale(.94)!important}
+.artist-hero .hero-actions button:focus-visible{outline:2px solid #d2b783!important;outline-offset:4px!important}
+@media(max-width:760px){
+  .artist-hero .hero-actions .hero-play{width:56px!important;height:56px!important}
+  .artist-hero .hero-actions .hero-shuffle{width:48px!important;height:48px!important}
 }
