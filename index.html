@@ -910,17 +910,18 @@ html,body,.site-shell,.catalog-section,.latest-pin,
 /* Requested cleanup: keep only the top latest-release label. */
 .eyebrow,.catalog-count{display:none!important}
 
-/* Saints Radio hero controls — larger iOS 27 glass circles */
+/* Saints Radio hero controls — iOS 27 primary/secondary hierarchy */
 .artist-hero .hero-actions{
   position:absolute!important;
+  z-index:5!important;
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
-  gap:16px!important;
+  gap:14px!important;
   width:max-content!important;
   min-width:0!important;
-  padding:4px!important;
-  box-sizing:content-box!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
   pointer-events:auto!important;
 }
 .artist-hero .hero-actions button#hero-play,
@@ -928,25 +929,22 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   -webkit-appearance:none!important;
   appearance:none!important;
   box-sizing:border-box!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:0 0 68px!important;
-  width:68px!important;
-  min-width:68px!important;
-  max-width:68px!important;
-  height:68px!important;
-  min-height:68px!important;
-  max-height:68px!important;
+  display:grid!important;
+  place-items:center!important;
+  flex-shrink:0!important;
   padding:0!important;
   margin:0!important;
   border-radius:50%!important;
   overflow:visible!important;
   line-height:0!important;
   font-size:0!important;
-  box-shadow:0 9px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.58)!important;
+  text-indent:0!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.58)!important;
 }
 .artist-hero .hero-actions button#hero-play{
+  flex:0 0 72px!important;
+  width:72px!important;min-width:72px!important;max-width:72px!important;
+  height:72px!important;min-height:72px!important;max-height:72px!important;
   background:rgba(255,255,255,.97)!important;
   color:#101114!important;
   border:1px solid rgba(255,255,255,.96)!important;
@@ -954,6 +952,9 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   backdrop-filter:blur(24px) saturate(180%)!important;
 }
 .artist-hero .hero-actions button#hero-shuffle{
+  flex:0 0 52px!important;
+  width:52px!important;min-width:52px!important;max-width:52px!important;
+  height:52px!important;min-height:52px!important;max-height:52px!important;
   background:rgba(225,228,235,.2)!important;
   color:#fff!important;
   border:1px solid rgba(255,255,255,.52)!important;
@@ -962,41 +963,44 @@ html,body,.site-shell,.catalog-section,.latest-pin,
 }
 .artist-hero .hero-actions button#hero-play svg,
 .artist-hero .hero-actions button#hero-shuffle svg{
+  position:absolute!important;
+  top:50%!important;left:50%!important;
   display:block!important;
+  flex:none!important;
   box-sizing:border-box!important;
-  flex:0 0 28px!important;
-  width:28px!important;
-  min-width:28px!important;
-  max-width:28px!important;
-  height:28px!important;
-  min-height:28px!important;
-  max-height:28px!important;
-  margin:0!important;
-  padding:0!important;
+  margin:0!important;padding:0!important;
   overflow:visible!important;
+  pointer-events:none!important;
+  transform:translate(-50%,-50%)!important;
 }
-.artist-hero .hero-actions button#hero-play svg{fill:currentColor!important;transform:translateX(2px)}
+.artist-hero .hero-actions button#hero-play svg{
+  width:34px!important;height:34px!important;
+  fill:currentColor!important;
+  stroke:none!important;
+  transform:translate(calc(-50% + 2px),-50%)!important;
+}
 .artist-hero .hero-actions button#hero-shuffle svg{
+  width:27px!important;height:27px!important;
   fill:none!important;
   stroke:currentColor!important;
-  stroke-width:1.8!important;
+  stroke-width:1.9!important;
   stroke-linecap:round!important;
   stroke-linejoin:round!important;
 }
 .artist-hero .hero-actions button:active{transform:scale(.94)!important}
 .artist-hero .hero-actions button:focus-visible{outline:2px solid #d2b783!important;outline-offset:4px!important}
 @media(max-width:760px){
- .artist-hero .hero-actions{gap:14px!important}
- .artist-hero .hero-actions button#hero-play,
+ .artist-hero .hero-actions{gap:12px!important}
+ .artist-hero .hero-actions button#hero-play{
+  flex-basis:68px!important;width:68px!important;min-width:68px!important;max-width:68px!important;
+  height:68px!important;min-height:68px!important;max-height:68px!important;
+ }
  .artist-hero .hero-actions button#hero-shuffle{
-  flex-basis:64px!important;width:64px!important;min-width:64px!important;max-width:64px!important;
-  height:64px!important;min-height:64px!important;max-height:64px!important;
+  flex-basis:48px!important;width:48px!important;min-width:48px!important;max-width:48px!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
  }
- .artist-hero .hero-actions button#hero-play svg,
- .artist-hero .hero-actions button#hero-shuffle svg{
-  flex-basis:27px!important;width:27px!important;min-width:27px!important;max-width:27px!important;
-  height:27px!important;min-height:27px!important;max-height:27px!important;
- }
+ .artist-hero .hero-actions button#hero-play svg{width:32px!important;height:32px!important}
+ .artist-hero .hero-actions button#hero-shuffle svg{width:25px!important;height:25px!important}
 }
 </style>
 </head>
@@ -1014,7 +1018,7 @@ html,body,.site-shell,.catalog-section,.latest-pin,
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.25a1 1 0 0 1 1.5-.87l9.5 5.5a1.3 1.3 0 0 1 0 2.24l-9.5 5.5A1 1 0 0 1 8 16.75V5.25Z"/></svg>
         </button>
         <button class="hero-shuffle" id="hero-shuffle" type="button" aria-label="Shuffle" title="Shuffle">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 3h5v5M21 3l-7 7M3 6h3.5c1 0 1.9.4 2.5 1.2l6 9.6c.6.8 1.5 1.2 2.5 1.2H21M16 16l5 4M21 15v5M3 18h3.5c1 0 1.9-.4 2.5-1.2l1.5-2.4"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 3h5v5M21 3l-7.2 7.2M3 6h2.7a5 5 0 0 1 4 2l1.1 1.5M14.2 14.8l1.1 1.5a5 5 0 0 0 4 2H21M16 21h5v-5"/></svg>
         </button>
       </div>
     </div>
