@@ -188,6 +188,46 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
   .hero-actions button{height:46px;padding:0 24px}
 }
 
+
+/* Blend the hero artwork into the page instead of framing it as a black card */
+.artist-hero{
+  background:linear-gradient(180deg,#000 0%,#000 62%,#08090c 100%);
+  border:0;
+  border-radius:0;
+  overflow:visible;
+  margin-left:calc(-1 * max(0px, (100vw - min(1440px, 100vw))/2));
+  margin-right:calc(-1 * max(0px, (100vw - min(1440px, 100vw))/2));
+  width:auto;
+}
+.artist-hero .hero-logo{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.82) 78%,rgba(0,0,0,.18) 96%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.82) 78%,rgba(0,0,0,.18) 96%,transparent 100%);
+}
+.artist-hero:after{
+  display:block;
+  z-index:1;
+  background:linear-gradient(to bottom,transparent 58%,rgba(8,9,12,.18) 72%,rgba(8,9,12,.78) 91%,#08090c 100%);
+  pointer-events:none;
+}
+.latest-pin{
+  position:relative;
+  margin-top:-1px;
+  border-top:0;
+  background:linear-gradient(to bottom,#08090c 0%,#08090c 100%);
+}
+@media(max-width:760px){
+  .artist-hero{
+    margin-left:-20px;
+    margin-right:-20px;
+  }
+}
+@media(max-width:540px){
+  .artist-hero{
+    margin-left:-14px;
+    margin-right:-14px;
+  }
+}
+
 </style>
 </head>
 <body>
