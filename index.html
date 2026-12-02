@@ -845,6 +845,67 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   background:rgba(255,255,255,.045)!important;
 }
 
+
+/* Unified Apple Music-inspired catalog system: clean rows + square artwork */
+.catalog-section{margin:46px 0 58px}
+.sectionheading{align-items:center;padding:0 0 18px;margin:0}
+.sectionheading>div .eyebrow{font-size:9px;letter-spacing:.17em;color:var(--gold);margin:0 0 8px}
+.sectionheading h2{font-size:26px;line-height:1.12;font-weight:680;letter-spacing:-.045em}
+.catalog-count{font-size:9px;letter-spacing:.13em;color:#777982}
+.top-songs{max-width:100%;display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+.top-song{display:grid;grid-template-columns:24px 54px minmax(0,1fr);align-items:center;gap:13px;width:100%;min-width:0;padding:9px 4px;border:0;border-bottom:1px solid rgba(255,255,255,.09);background:transparent;text-align:left;color:var(--text);border-radius:0;transition:background .16s}
+.top-song:hover,.top-song:focus-visible{background:rgba(255,255,255,.045)}
+.top-song-number{font:11px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#777982;text-align:center;font-variant-numeric:tabular-nums}
+.top-song-art{position:relative;display:block;width:54px;height:54px;overflow:hidden;background:radial-gradient(circle at 72% 24%,rgba(201,173,123,.68),transparent 28%),linear-gradient(145deg,var(--cover-tone,#4d5148),#15171b 72%);border:1px solid rgba(255,255,255,.1)}
+.top-song-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 35%,rgba(255,255,255,.11) 36%,transparent 38%),repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,255,255,.035) 11px 12px)}
+.top-song-copy,.release-card-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.top-song-copy strong{font-size:14px;line-height:1.25;font-weight:590;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-song-copy span{font-size:11px;line-height:1.3;color:#92939a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-song:hover .top-song-copy strong{color:var(--gold)}
+/* Releases use square cover art with titles and metadata beneath, never cassette-shaped cards */
+.release-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;max-width:none}
+.release-card{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0}
+.release-card-art{display:grid;width:100%;flex:0 0 auto;aspect-ratio:1;height:auto;margin:0 0 11px;border:1px solid rgba(255,255,255,.1);background:radial-gradient(ellipse at 70% 25%,rgba(201,173,123,.55),transparent 30%),linear-gradient(135deg,#514c45,#17191e 68%,#76634c)}
+.release-card-art span{font-size:clamp(24px,3vw,38px)}
+.release-card-copy{gap:5px}
+.release-card-copy strong{font-size:13px;line-height:1.35;font-weight:600}
+.release-card-copy span{font-size:11px;color:#92939a}
+.latest-pin{grid-template-columns:150px minmax(0,1fr);gap:26px;padding:26px 4px 30px}
+.latest-feature{gap:16px}
+.latest-feature-art{flex:0 0 112px;width:112px}
+.latest-feature-copy strong{font-size:17px;font-weight:620}
+.latest-feature-copy span{font-size:11px;color:#92939a}
+.latest-feature-copy button{border-radius:20px;padding:7px 16px;font-size:11px}
+.albums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;max-width:none}
+.album{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.mini-cassette{display:block;aspect-ratio:1;width:100%;padding:0;border-radius:0;border:1px solid rgba(255,255,255,.1);background:radial-gradient(ellipse at 70% 25%,rgba(201,173,123,.55),transparent 30%),linear-gradient(135deg,#514c45,#17191e 68%,#76634c)}
+.mini-cassette:before{background:linear-gradient(135deg,transparent 35%,rgba(255,255,255,.11) 36%,transparent 38%),repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,255,255,.035) 11px 12px)}
+.mini-cassette:after{content:"S";position:absolute;inset:0;display:grid;place-items:center;max-width:none;font:italic 42px Georgia,serif;color:rgba(239,231,214,.88)}
+.albumtitle{margin-top:10px;font-size:13px;font-weight:600;line-height:1.35}
+.albumtype{margin-top:4px;font-size:11px;color:#92939a}
+.album:hover .mini-cassette{transform:none;filter:brightness(1.12)}
+.album[aria-pressed=true] .mini-cassette{outline:1px solid var(--gold);outline-offset:3px}
+.empty-singles{padding:18px 0;border-top:1px solid rgba(255,255,255,.09);font-size:12px;color:#85868e}
+@media(max-width:760px){
+ .catalog-section{margin:36px 0 46px}
+ .sectionheading h2{font-size:23px}
+ .top-songs{grid-template-columns:1fr;column-gap:0}
+ .top-song{grid-template-columns:22px 50px minmax(0,1fr);gap:11px;padding:8px 2px}
+ .top-song-art{width:50px;height:50px}
+ .release-grid,.albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+ .release-card-art{width:100%;height:auto;flex-basis:auto}
+ .latest-pin{grid-template-columns:1fr;gap:12px;padding:22px 0}
+ .latest-feature-art{flex-basis:82px;width:82px}
+}
+@media(max-width:420px){
+ .catalog-section{margin:30px 0 40px}
+ .sectionheading h2{font-size:22px}
+ .top-song-copy strong{font-size:13px}
+ .release-grid,.albums{gap:19px 12px}
+ .albumtitle,.release-card-copy strong{font-size:12px}
+ .albumtype,.release-card-copy span{font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -862,6 +923,10 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   <section class="latest-pin" id="latest-pin" aria-label="Latest release">
     <div class="latest-pin-label mono">LATEST RELEASE</div>
     <div id="latest-feature" class="latest-feature"></div>
+  </section>
+  <section class="catalog-section" id="top-songs-section" aria-label="Top songs">
+    <div class="sectionheading"><div><p class="eyebrow mono">SELECTED TRACKS</p><h2>Top Songs</h2></div><span class="catalog-count mono">FROM THE CATALOG</span></div>
+    <div id="top-songs" class="top-songs"></div>
   </section>
   <section class="catalog-section" id="latest-releases-section" aria-label="Latest releases">
     <div class="sectionheading"><div><p class="eyebrow mono">JUST RELEASED</p><h2>Latest Releases</h2></div><span class="catalog-count mono">NEWEST FIRST</span></div>
@@ -1043,6 +1108,16 @@ function render(){
   const play=document.createElement('button');play.type='button';play.textContent='Play release';play.onclick=()=>{selectAlbum(latest.index).then(()=>selectTrack(0))};
   copy.append(title,detail,play);feature.append(art,copy);
  }
+ const topSongs=albums.flatMap((album,albumIdx)=>album.tracks.map((track,trackIdx)=>({album,albumIdx,track,trackIdx}))).slice(0,12);
+ $('top-songs').replaceChildren(...topSongs.map(({album,albumIdx,track,trackIdx})=>{
+  const button=document.createElement('button');button.className='top-song';button.type='button';button.setAttribute('aria-label','Play '+track.title+' from '+album.title);
+  const art=document.createElement('span');art.className='top-song-art';art.setAttribute('aria-hidden','true');art.style.setProperty('--cover-tone',album.color);
+  const copy=document.createElement('span');copy.className='top-song-copy';
+  const title=document.createElement('strong');title.textContent=track.title;
+  const detail=document.createElement('span');detail.textContent=album.title+' · '+(album.type.split('/')[1]||'Album').trim();
+  const number=document.createElement('span');number.className='top-song-number';number.textContent=String(trackIdx+1).padStart(02,'0');
+  copy.append(title,detail);button.append(number,art,copy);button.onclick=()=>{if(albumIdx!==albumIndex)selectAlbum(albumIdx).then(()=>selectTrack(trackIdx));else selectTrack(trackIdx)};return button;
+ }));
  $('latest-releases').replaceChildren(...newest.map(album=>{
   const button=document.createElement('button');button.className='release-card';button.type='button';
   const art=document.createElement('span');art.className='release-card-art';art.setAttribute('aria-hidden','true');const mark=document.createElement('span');mark.textContent='S';art.append(mark);
