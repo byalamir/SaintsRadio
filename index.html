@@ -920,7 +920,14 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   <section class="artist-hero" id="top" aria-label="St. Michael artist profile">
     <div class="hero-copy" id="overview">
       <img class="hero-logo" src="./saint-michael-logo.jpg" alt="Saint Michael emblem in antique gold with Arabic calligraphy">
-      <div class="hero-actions"><button class="hero-play" id="hero-play" type="button"><span aria-hidden="true">▶</span> Play</button><button class="hero-shuffle" id="hero-shuffle" type="button">Shuffle</button></div>
+      <div class="hero-actions" aria-label="Playback">
+        <button class="hero-play" id="hero-play" type="button" aria-label="Play" title="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg>
+        </button>
+        <button class="hero-shuffle" id="hero-shuffle" type="button" aria-label="Shuffle" title="Shuffle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3h4v4h-1.8V6.1l-4.3 4.3-1.3-1.3 4.3-4.3H17V3ZM3 6h3.2c1.1 0 2.1.5 2.8 1.3l6.9 8.4c.3.3.7.5 1.1.5h1.2v-1.8H21v5h-5v-1.8h1.1c-1 0-2-.5-2.7-1.3L7.5 8c-.3-.3-.8-.5-1.3-.5H3V6Zm0 12h3.2c.5 0 1-.2 1.3-.6l2-2.4 1.3 1.3-2 2.4c-.7.8-1.7 1.3-2.8 1.3H3V18Zm14-1.8H21v5h-5v-1.8h1.2l-2.2-2.7 1.3-1.3 2.2 2.7V16.2Z"/></svg>
+        </button>
+      </div>
     </div>
   </section>
   <section class="latest-pin" id="latest-pin" aria-label="Latest release">
@@ -1303,3 +1310,48 @@ if('mediaSession' in navigator){
 })();;
 
 </script></body></html>
+
+
+/* Hero playback controls: iOS 27-inspired circular icon treatment */
+.artist-hero .hero-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:13px!important;
+  width:max-content!important;
+}
+.artist-hero .hero-actions button{
+  display:grid!important;
+  place-items:center!important;
+  min-width:0!important;
+  padding:0!important;
+  border-radius:50%!important;
+  line-height:1!important;
+  box-shadow:0 7px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.38)!important;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease!important;
+}
+.artist-hero .hero-actions button:active{transform:scale(.94)!important}
+.artist-hero .hero-actions button:focus-visible{outline:2px solid #d2b783!important;outline-offset:4px!important}
+.artist-hero .hero-actions button svg{display:block!important;fill:currentColor!important}
+.artist-hero .hero-play{
+  width:60px!important;
+  height:60px!important;
+  background:linear-gradient(180deg,#fff,#e5e3df)!important;
+  color:#111!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+}
+.artist-hero .hero-play svg{width:25px!important;height:25px!important;margin-left:2px}
+.artist-hero .hero-shuffle{
+  width:48px!important;
+  height:48px!important;
+  background:rgba(35,35,40,.46)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.48)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%)!important;
+  backdrop-filter:blur(22px) saturate(180%)!important;
+}
+.artist-hero .hero-shuffle svg{width:21px!important;height:21px!important}
+@media(max-width:760px){
+  .artist-hero .hero-play{width:58px!important;height:58px!important}
+  .artist-hero .hero-shuffle{width:48px!important;height:48px!important}
+}
