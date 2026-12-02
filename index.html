@@ -1419,3 +1419,67 @@ if('mediaSession' in navigator){
   .artist-hero .hero-actions .hero-play{width:56px!important;height:56px!important}
   .artist-hero .hero-actions .hero-shuffle{width:48px!important;height:48px!important}
 }
+
+
+/* Final hard reset for hero playback controls */
+#hero-play,
+#hero-shuffle{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 52px!important;
+  width:52px!important;
+  min-width:52px!important;
+  max-width:52px!important;
+  height:52px!important;
+  min-height:52px!important;
+  max-height:52px!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  line-height:1!important;
+  font-size:0!important;
+  aspect-ratio:1/1!important;
+}
+#hero-play{
+  background:#f4f3f0!important;
+  color:#111!important;
+  border:1px solid rgba(255,255,255,.85)!important;
+}
+#hero-shuffle{
+  background:rgba(35,35,40,.62)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(170%)!important;
+  backdrop-filter:blur(18px) saturate(170%)!important;
+}
+#hero-play svg,
+#hero-shuffle svg{
+  display:block!important;
+  box-sizing:border-box!important;
+  flex:0 0 17px!important;
+  width:17px!important;
+  min-width:17px!important;
+  max-width:17px!important;
+  height:17px!important;
+  min-height:17px!important;
+  max-height:17px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+#hero-play svg{transform:translateX(1px)!important}
+#hero-shuffle svg{fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#hero-shuffle svg path{d:path("M16 3h5v5 M21 3l-7 7 M3 6h3.5c1 0 1.9.4 2.5 1.2l6 9.6c.6.8 1.5 1.2 2.5 1.2H21 M16 16l5 4 M21 15v5 M3 18h3.5c1 0 1.9-.4 2.5-1.2l1.5-2.4")!important}
+#hero-play:active,#hero-shuffle:active{transform:scale(.94)!important}
+@media(max-width:760px){
+  #hero-play,#hero-shuffle{
+    flex-basis:52px!important;
+    width:52px!important;min-width:52px!important;max-width:52px!important;
+    height:52px!important;min-height:52px!important;max-height:52px!important;
+  }
+}
