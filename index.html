@@ -57,13 +57,37 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
 .player-center{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.player .controls{justify-content:center;gap:22px;margin:0}.player .controls button{width:30px;height:28px;color:#c7c7cb}.player .controls button:hover{color:#fff}.player .controls .play{width:34px;height:34px;background:#f2f1ed;color:#17181b}.player .controls svg{width:17px;height:17px}.player .progress{width:100%;max-width:470px;gap:9px;font:10px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#92939a}.player .progress input{height:12px;accent-color:#f0eee9}.player-right{display:flex;align-items:center;justify-content:flex-end;gap:17px}.player .repeat{width:29px;height:29px;padding:0;border:0;border-radius:50%;font-size:18px;color:#a9aab0}.player .repeat[aria-pressed=true]{background:rgba(201,173,123,.17);color:var(--gold)}.volume-control{display:flex;align-items:center;gap:7px;color:#a7a8ad}.volume-control svg{width:17px;height:17px;fill:currentColor}.volume-control input{width:76px;height:12px;accent-color:#f0eee9}.effects-control{display:flex;align-items:center;gap:5px;color:#85868d;font-size:10px;white-space:nowrap}.effects-control input{accent-color:var(--gold)}.player .status{position:absolute;right:12px;bottom:calc(100% + 8px);margin:0;padding:5px 9px;border-radius:4px;background:rgba(18,19,23,.88);font-size:10px;min-height:0;opacity:0;pointer-events:none}.player .status:not(:empty){transition:opacity .2s}
 @media(max-width:760px){.site-shell{padding-bottom:165px}.player{min-height:112px;padding:10px 18px;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.player-left{grid-column:1;grid-row:1}.player-art{width:46px;height:46px;flex-basis:46px}.art-mark{font-size:18px}.player-center{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}.player .controls{gap:12px}.player .controls button{width:27px}.player .controls .play{width:31px;height:31px}.player .progress{max-width:none}.player-right{grid-column:2;grid-row:1;gap:8px}.volume-control input,.effects-control{display:none}.player .repeat{width:25px;height:25px}.site-shell{padding-bottom:165px}}
 @media(max-width:420px){.player{padding-left:12px;padding-right:12px}.player-track strong{font-size:12px}.player-track span{font-size:10px}.player-right{gap:4px}.player-center{gap:8px}.player .controls{gap:7px}.player .progress{font-size:9px}}
+
+/* Artist-page release hierarchy */
+.artist-hero{margin-bottom:0}
+.latest-pin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;align-items:center;padding:28px 4px 30px;border-bottom:1px solid var(--line)}
+.latest-pin-label{align-self:start;padding-top:5px;color:var(--gold)}
+.latest-feature{display:flex;align-items:center;gap:18px;min-width:0}
+.latest-feature-art{position:relative;flex:0 0 104px;width:104px;aspect-ratio:1;background:radial-gradient(ellipse at 72% 22%,rgba(212,185,139,.65),transparent 28%),linear-gradient(145deg,#655d50,#191b20 66%,#8b7354);border:1px solid rgba(255,255,255,.16);overflow:hidden}
+.latest-feature-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(255,255,255,.06) 14px 15px)}
+.latest-feature-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.latest-feature-copy strong{font-size:19px;letter-spacing:-.035em}
+.latest-feature-copy span{font-size:12px;color:var(--muted)}
+.latest-feature-copy button{align-self:flex-start;margin-top:5px;padding:7px 15px;border:1px solid rgba(255,255,255,.28);border-radius:18px;background:#f1efe9;color:#141518;font-size:11px;font-weight:650}
+.release-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1000px}
+.release-card{display:flex;align-items:center;gap:14px;min-width:0;padding:0;border:0;background:none;text-align:left;color:inherit}
+.release-card-art{position:relative;flex:0 0 82px;width:82px;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 25%,rgba(212,185,139,.55),transparent 30%),linear-gradient(135deg,#514c45,#17191e 68%,#76634c);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.release-card-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(255,255,255,.06) 12px 13px)}
+.release-card-art span{position:relative;z-index:1;font:italic 22px Georgia,serif;color:#eee5d5}
+.release-card-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.release-card-copy strong{font-size:13px;line-height:1.35}
+.release-card-copy span{font-size:11px;color:var(--muted)}
+.release-card:hover .release-card-copy strong{color:var(--gold)}
+.empty-singles{padding:25px 0;border-top:1px solid rgba(255,255,255,.09);color:#85868e;font-size:13px}
+@media(max-width:760px){.latest-pin{grid-template-columns:1fr;gap:12px;padding:23px 0}.latest-pin-label{padding:0}.release-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.release-card{gap:10px}.release-card-art{flex-basis:65px;width:65px}}
+@media(max-width:420px){.release-grid{grid-template-columns:1fr}.latest-feature-art{flex-basis:88px;width:88px}.latest-feature-copy strong{font-size:16px}}
+
 </style>
 </head>
 <body>
 <main class="site-shell">
-  <nav class="topbar" aria-label="Main navigation">
+  <nav class="topbar" aria-label="Saints Radio">
     <a class="brand-lockup" href="#top" aria-label="Saints Radio home"><span class="brand-symbol">S</span><span>SAINTS RADIO</span></a>
-    <div class="top-links"><a href="#overview">Artist</a><a href="#albums-section">Albums</a><a href="#tracks-section">Songs</a></div>
     <span class="topbar-edition">INDEPENDENT MUSIC</span>
   </nav>
   <section class="artist-hero" id="top" aria-label="St. Michael artist profile">
@@ -78,14 +102,21 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
       <p class="artist-meta mono">2 RELEASES <span>·</span> 29 TRACKS</p>
     </div>
   </section>
-  <div class="section-tabs" role="navigation" aria-label="Artist sections"><a class="active" href="#overview">Overview</a><a href="#albums-section">Albums</a><a href="#tracks-section">Songs</a></div>
-  <section class="catalog-section" id="albums-section" aria-label="Discography">
-    <div class="sectionheading"><div><p class="eyebrow mono">DISCOGRAPHY</p><h2>Albums</h2></div><span class="catalog-count mono">02 RELEASES</span></div>
+  <section class="latest-pin" id="latest-pin" aria-label="Latest release">
+    <div class="latest-pin-label mono">LATEST RELEASE</div>
+    <div id="latest-feature" class="latest-feature"></div>
+  </section>
+  <section class="catalog-section" id="latest-releases-section" aria-label="Latest releases">
+    <div class="sectionheading"><div><p class="eyebrow mono">JUST RELEASED</p><h2>Latest Releases</h2></div><span class="catalog-count mono">NEWEST FIRST</span></div>
+    <div id="latest-releases" class="release-grid"></div>
+  </section>
+  <section class="catalog-section" id="albums-section" aria-label="Albums">
+    <div class="sectionheading"><div><p class="eyebrow mono">FULL DISCOGRAPHY</p><h2>Albums</h2></div><span class="catalog-count mono">02 ALBUMS</span></div>
     <div id="albums" class="albums"></div>
   </section>
-  <section class="catalog-section tracks-section" id="tracks-section" aria-label="Tracklist">
-    <div class="sectionheading"><div><p class="eyebrow mono">SELECTED ALBUM</p><h2>Top Songs</h2></div><span class="catalog-count mono">SELECT A TRACK TO PLAY</span></div>
-    <div id="tracks" class="tracks"></div>
+  <section class="catalog-section" id="singles-section" aria-label="Singles">
+    <div class="sectionheading"><div><p class="eyebrow mono">NON-ALBUM RELEASES</p><h2>Singles</h2></div><span class="catalog-count mono">0 SINGLES</span></div>
+    <div class="empty-singles">No singles released yet.</div>
   </section>
   <section class="player" aria-label="Music player">
     <div class="player-left">
@@ -241,6 +272,24 @@ const albums=[
 const $=id=>document.getElementById(id),audio=$('audio');let albumIndex=0,trackIndex=-1,swapping=false,context,repeatMode='off',freshTape=true,starting=false;
 audio.volume=.8;
 function render(){
+ const newest=[...albums].map((album,index)=>({...album,index})).sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate));
+ const latest=newest[0];
+ const dateLabel=release=>new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release+'T00:00:00Z'));
+ const feature=$('latest-feature');
+ feature.replaceChildren();
+ if(latest){
+  const art=document.createElement('span');art.className='latest-feature-art';art.setAttribute('aria-hidden','true');
+  const copy=document.createElement('div');copy.className='latest-feature-copy';
+  const title=document.createElement('strong');title.textContent=latest.title;
+  const detail=document.createElement('span');detail.textContent='Album · '+dateLabel(latest.releaseDate);
+  const play=document.createElement('button');play.type='button';play.textContent='Play release';play.onclick=()=>{selectAlbum(latest.index).then(()=>selectTrack(0))};
+  copy.append(title,detail,play);feature.append(art,copy);
+ }
+ $('latest-releases').replaceChildren(...newest.map(album=>{
+  const button=document.createElement('button');button.className='release-card';button.type='button';
+  const art=document.createElement('span');art.className='release-card-art';art.setAttribute('aria-hidden','true');const mark=document.createElement('span');mark.textContent='S';art.append(mark);
+  const copy=document.createElement('span');copy.className='release-card-copy';const title=document.createElement('strong');title.textContent=album.title;const detail=document.createElement('span');detail.textContent='Album · '+dateLabel(album.releaseDate);copy.append(title,detail);button.append(art,copy);button.onclick=()=>selectAlbum(album.index);return button;
+ }));
  $('albums').replaceChildren(...albums.map((album,i)=>{const button=document.createElement('button');button.className='album';button.setAttribute('aria-pressed',i===albumIndex);button.innerHTML=`<span class="mini-cassette"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
 <rect x="5" y="5" width="390" height="240" rx="15" fill="#c9c4b3" stroke="#a29f91" stroke-width="2"/>
 <rect x="21" y="22" width="358" height="155" rx="8" fill="${album.color}"/>
