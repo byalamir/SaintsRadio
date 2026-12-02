@@ -36,7 +36,7 @@
 .artist-meta{font:10px "Courier New",monospace;letter-spacing:.13em;color:#d4d0c9;margin:18px 0 0}.artist-meta span{padding:0 7px;color:var(--gold)}
 .section-tabs{height:58px;display:flex;gap:29px;align-items:center;border-bottom:1px solid var(--line);padding:0 4px}.section-tabs a{height:100%;display:flex;align-items:center;position:relative}.section-tabs a.active{color:#fff}.section-tabs a.active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold)}
 .catalog-section{margin:38px 0 48px}.sectionheading{display:flex;align-items:end;justify-content:space-between;border:0;padding:0 0 17px}.sectionheading>div .eyebrow{margin:0 0 7px}.sectionheading h2{font-size:27px;line-height:1.1;font-weight:700;letter-spacing:-.045em;margin:0}.catalog-count{font:9px "Courier New",monospace;letter-spacing:.12em;color:#85868e}
-.albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:850px;margin:0}.album{padding:0;min-width:0;border:0;background:none;text-align:left}.mini-cassette{position:relative;display:flex;align-items:flex-end;aspect-ratio:1.85;padding:20px;border-radius:3px;border:1px solid rgba(255,255,255,.13);overflow:hidden;line-height:normal;background:radial-gradient(ellipse at 78% 20%,rgba(212,185,139,.45),transparent 34%),linear-gradient(135deg,#33363b,#17191e 62%,#5c4d3c);transition:transform .2s}.mini-cassette:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 70%),repeating-linear-gradient(135deg,transparent 0 32px,rgba(255,255,255,.035) 33px 34px)}.mini-cassette:after{content:attr(data-title);position:relative;z-index:1;max-width:80%;font:clamp(20px,2.8vw,32px)/1.05 Georgia,serif;color:#f5f1e9;letter-spacing:-.03em}.mini-cassette svg{display:none!important}.album:hover .mini-cassette{transform:translateY(-3px)}.album[aria-pressed=true] .mini-cassette{outline:1px solid var(--gold);outline-offset:3px}.albumtitle{display:block;margin-top:12px;font-size:14px;font-weight:650;color:#f1f0ec}.albumtype{display:block;margin-top:5px;font-size:12px;color:#9a9ba1}
+.albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:850px;margin:0}.album{padding:0;min-width:0;border:0;background:none;text-align:left}.mini-cassette{position:relative;display:block;aspect-ratio:1;padding:20px;border-radius:3px;border:1px solid rgba(255,255,255,.13);overflow:hidden;line-height:normal;background:radial-gradient(ellipse at 78% 20%,rgba(212,185,139,.45),transparent 34%),linear-gradient(135deg,#33363b,#17191e 62%,#5c4d3c);transition:transform .2s}.mini-cassette:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 70%),repeating-linear-gradient(135deg,transparent 0 32px,rgba(255,255,255,.035) 33px 34px)}.mini-cassette:after{content:none}.mini-cassette img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.mini-cassette svg{display:none!important}.album:hover .mini-cassette{transform:translateY(-3px)}.album[aria-pressed=true] .mini-cassette{outline:1px solid var(--gold);outline-offset:3px}.albumtitle{display:block;margin-top:12px;font-size:14px;font-weight:650;color:#f1f0ec}.albumtype{display:block;margin-top:5px;font-size:12px;color:#9a9ba1}
 .tracks{margin:0;max-width:900px}.track{width:100%;display:flex;align-items:center;gap:17px;padding:14px 12px;border:0;border-bottom:1px solid rgba(255,255,255,.09);background:transparent;text-align:left;color:#efeee9;font-size:14px;border-radius:3px}.track:hover,.track[aria-pressed=true]{background:rgba(255,255,255,.07)}.tracknum{width:22px;color:#85868e;font:12px "Courier New",monospace}.tracktitle{flex:1;font-weight:500}.badge{font:10px "Courier New",monospace;color:#85868e;letter-spacing:.08em}
 .player{max-width:900px;margin:44px 0 54px;padding:22px 24px 19px;text-align:left;border:1px solid var(--line);border-radius:4px;background:linear-gradient(135deg,#17181d,#101115)}.player-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.player-heading .eyebrow{margin:0 0 6px}.player-heading h2{font-size:18px;font-weight:650;margin:0}.live-indicator{font:9px "Courier New",monospace;letter-spacing:.12em;color:#a2a2a7}.live-indicator i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:7px}
 .deck{display:flex;align-items:center;min-height:96px;padding:15px 18px;border:1px solid rgba(255,255,255,.08);border-radius:3px;background:linear-gradient(90deg,rgba(201,173,123,.09),transparent 60%),#0b0c0f;overflow:hidden}.player-visual{display:flex;align-items:center;gap:16px}.visual-disc{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#25262b 0 3px,#383940 4px 5px);border:1px solid rgba(255,255,255,.17)}.visual-disc span{width:13px;height:13px;border-radius:50%;background:var(--gold);border:3px solid #3b3429}.visual-copy{display:flex;flex-direction:column;gap:5px}.visual-copy .mono{font-size:9px;color:#999aa1}.visual-copy strong{font:20px Georgia,serif;color:#f0ece3}.visual-artist{font-size:12px;color:#a4a5aa}
@@ -64,7 +64,7 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
 .latest-pin-label{align-self:start;padding-top:5px;color:var(--gold)}
 .latest-feature{display:flex;align-items:center;gap:18px;min-width:0}
 .latest-feature-art{position:relative;flex:0 0 104px;width:104px;aspect-ratio:1;background:radial-gradient(ellipse at 72% 22%,rgba(212,185,139,.65),transparent 28%),linear-gradient(145deg,#655d50,#191b20 66%,#8b7354);border:1px solid rgba(255,255,255,.16);overflow:hidden}
-.latest-feature-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(255,255,255,.06) 14px 15px)}
+.latest-feature-art:after{content:none}
 .latest-feature-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
 .latest-feature-copy strong{font-size:19px;letter-spacing:-.035em}
 .latest-feature-copy span{font-size:12px;color:var(--muted)}
@@ -72,7 +72,7 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
 .release-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1000px}
 .release-card{display:flex;align-items:center;gap:14px;min-width:0;padding:0;border:0;background:none;text-align:left;color:inherit}
 .release-card-art{position:relative;flex:0 0 82px;width:82px;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 25%,rgba(212,185,139,.55),transparent 30%),linear-gradient(135deg,#514c45,#17191e 68%,#76634c);border:1px solid rgba(255,255,255,.14);overflow:hidden}
-.release-card-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(255,255,255,.06) 12px 13px)}
+.release-card-art:after{content:none}.release-card-art span{display:none}
 .release-card-art span{position:relative;z-index:1;font:italic 22px Georgia,serif;color:#eee5d5}
 .release-card-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
 .release-card-copy strong{font-size:13px;line-height:1.35}
@@ -857,7 +857,7 @@ html,body,.site-shell,.catalog-section,.latest-pin,
 .top-song:hover,.top-song:focus-visible{background:rgba(255,255,255,.045)}
 .top-song-number{font:11px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#777982;text-align:center;font-variant-numeric:tabular-nums}
 .top-song-art{position:relative;display:block;width:54px;height:54px;overflow:hidden;background:radial-gradient(circle at 72% 24%,rgba(201,173,123,.68),transparent 28%),linear-gradient(145deg,var(--cover-tone,#4d5148),#15171b 72%);border:1px solid rgba(255,255,255,.1)}
-.top-song-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 35%,rgba(255,255,255,.11) 36%,transparent 38%),repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,255,255,.035) 11px 12px)}
+.top-song-art:after{content:none}
 .top-song-copy,.release-card-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
 .top-song-copy strong{font-size:14px;line-height:1.25;font-weight:590;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-song-copy span{font-size:11px;line-height:1.3;color:#92939a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -963,6 +963,7 @@ const albums=[
   "title": "Ballad of the Soul",
   "releaseDate": "2026-10-02",
   "color": "#59664b",
+  "cover": "./album-covers/ballad-of-the-soul.jpeg",
   "type": "17 tracks / electronic",
   "tracks": [
    {
@@ -1039,6 +1040,7 @@ const albums=[
   "title": "Worldwide Jungle Vol I",
   "releaseDate": "2026-07-11",
   "color": "#8c6555",
+  "cover": "./album-covers/worldwide-jungle-vol-1.jpeg",
   "type": "12 tracks / jungle",
   "tracks": [
    {
@@ -1101,7 +1103,7 @@ function render(){
  const feature=$('latest-feature');
  feature.replaceChildren();
  if(latest){
-  const art=document.createElement('span');art.className='latest-feature-art';art.setAttribute('aria-hidden','true');
+  const art=document.createElement('span');art.className='latest-feature-art';art.setAttribute('aria-hidden','true');art.style.backgroundImage=`url("${latest.cover}")`;
   const copy=document.createElement('div');copy.className='latest-feature-copy';
   const title=document.createElement('strong');title.textContent=latest.title;
   const detail=document.createElement('span');detail.textContent='Album · '+dateLabel(latest.releaseDate);
@@ -1111,7 +1113,7 @@ function render(){
  const topSongs=albums.flatMap((album,albumIdx)=>album.tracks.map((track,trackIdx)=>({album,albumIdx,track,trackIdx}))).slice(0,12);
  $('top-songs').replaceChildren(...topSongs.map(({album,albumIdx,track,trackIdx})=>{
   const button=document.createElement('button');button.className='top-song';button.type='button';button.setAttribute('aria-label','Play '+track.title+' from '+album.title);
-  const art=document.createElement('span');art.className='top-song-art';art.setAttribute('aria-hidden','true');art.style.setProperty('--cover-tone',album.color);
+  const art=document.createElement('span');art.className='top-song-art';art.setAttribute('aria-hidden','true');art.style.setProperty('--cover-tone',album.color);art.style.backgroundImage=`url("${album.cover}")`;art.style.backgroundSize='cover';art.style.backgroundPosition='center';
   const copy=document.createElement('span');copy.className='top-song-copy';
   const title=document.createElement('strong');title.textContent=track.title;
   const detail=document.createElement('span');detail.textContent=album.title+' · '+(album.type.split('/')[1]||'Album').trim();
@@ -1120,26 +1122,12 @@ function render(){
  }));
  $('latest-releases').replaceChildren(...newest.map(album=>{
   const button=document.createElement('button');button.className='release-card';button.type='button';
-  const art=document.createElement('span');art.className='release-card-art';art.setAttribute('aria-hidden','true');const mark=document.createElement('span');mark.textContent='S';art.append(mark);
+  const art=document.createElement('span');art.className='release-card-art';art.setAttribute('aria-hidden','true');art.style.backgroundImage=`url("${album.cover}")`;art.style.backgroundSize='cover';art.style.backgroundPosition='center';
   const copy=document.createElement('span');copy.className='release-card-copy';const title=document.createElement('strong');title.textContent=album.title;const detail=document.createElement('span');detail.textContent='Album · '+dateLabel(album.releaseDate);copy.append(title,detail);button.append(art,copy);button.onclick=()=>selectAlbum(album.index);return button;
  }));
- $('albums').replaceChildren(...albums.map((album,i)=>{const button=document.createElement('button');button.className='album';button.setAttribute('aria-pressed',i===albumIndex);button.innerHTML=`<span class="mini-cassette"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-<rect x="5" y="5" width="390" height="240" rx="15" fill="#c9c4b3" stroke="#a29f91" stroke-width="2"/>
-<rect x="21" y="22" width="358" height="155" rx="8" fill="${album.color}"/>
-<text x="37" y="47" fill="#eceadb" font-family="monospace" font-size="10" letter-spacing="1">ST.MICHAEL / SR—00${i+1}</text>
-<text class="name" x="37" y="76" fill="#eceadb" font-family="Georgia,serif" font-size="19"></text>
-<path d="M35 87H365" stroke="#eceadb" opacity=".5"/>
-<rect x="60" y="100" width="280" height="63" rx="31" fill="#252c23" stroke="#c9c4b3" stroke-width="5"/>
-<rect x="137" y="113" width="126" height="37" rx="3" fill="#9b977f"/><path d="M141 125H259M141 130H259M141 135H259" stroke="#494d3c"/>
-<g fill="#c9c4b3"><circle cx="99" cy="131" r="26"/><circle cx="301" cy="131" r="26"/></g>
-<g fill="#34392d"><circle cx="99" cy="131" r="14"/><circle cx="301" cy="131" r="14"/></g>
-<path d="M99 113v10M99 139v10M81 131h10M107 131h10M301 113v10M301 139v10M283 131h10M309 131h10" stroke="#c9c4b3" stroke-width="5"/>
-<text x="33" y="165" fill="#eceadb" font-family="monospace" font-size="13">A</text><text x="345" y="165" fill="#eceadb" font-family="monospace" font-size="10">90</text>
-<path d="M107 192h186l20 43H87z" fill="#b1ad9b" stroke="#979581"/><g fill="#393e32"><circle cx="133" cy="213" r="7"/><circle cx="267" cy="213" r="7"/><circle cx="165" cy="218" r="4"/><circle cx="235" cy="218" r="4"/></g>
-<g fill="#757866"><circle cx="18" cy="18" r="3"/><circle cx="382" cy="18" r="3"/><circle cx="18" cy="232" r="3"/><circle cx="382" cy="232" r="3"/></g>
-</svg></span><span class="albumtitle"></span><span class="albumtype"></span>`;button.querySelector('.mini-cassette').setAttribute('data-title',album.title);button.querySelector('.name').textContent=album.title;button.querySelector('.albumtitle').textContent=album.title;button.querySelector('.albumtype').textContent=album.type;button.onclick=()=>selectAlbum(i);return button}));
+ $('albums').replaceChildren(...albums.map((album,i)=>{const button=document.createElement('button');button.className='album';button.setAttribute('aria-pressed',i===albumIndex);button.innerHTML=`<span class="mini-cassette"><img src="${album.cover}" alt="${album.title} album cover" loading="lazy"></span><span class="albumtitle"></span><span class="albumtype"></span>`;button.querySelector('.mini-cassette').setAttribute('data-title',album.title);button.querySelector('.name').textContent=album.title;button.querySelector('.albumtitle').textContent=album.title;button.querySelector('.albumtype').textContent=album.type;button.onclick=()=>selectAlbum(i);return button}));
  $('tracks').replaceChildren(...albums[albumIndex].tracks.map((track,i)=>{const button=document.createElement('button');button.className='track';button.setAttribute('aria-pressed',i===trackIndex);button.innerHTML=`<span class="tracknum">${String(i+1).padStart(2,'0')}</span><span class="tracktitle"></span><span class="badge"></span>`;button.querySelector('.tracktitle').textContent=track.title;button.querySelector('.badge').textContent=track.src?'PLAY':'NO AUDIO YET';button.onclick=()=>selectTrack(i);return button}));
- const release=albums[albumIndex].releaseDate;$('releaseDate').dateTime=release;$('releaseDate').textContent='Released '+new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release+'T00:00:00Z'));
+ const release=albums[albumIndex].releaseDate;$('deck').style.backgroundImage=`url("${albums[albumIndex].cover}")`;$('deck').style.backgroundSize='cover';$('deck').style.backgroundPosition='center';$('deck').querySelector('.art-mark').hidden=true;$('releaseDate').dateTime=release;$('releaseDate').textContent='Released '+new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release+'T00:00:00Z'));
  $('albumname').textContent=albums[albumIndex].title;$('visual-release').textContent=albums[albumIndex].title;$('tapeTitle').textContent=albums[albumIndex].title;$('tapeColor').setAttribute('fill',albums[albumIndex].color);
 }
 function clearAudio(){audio.pause();audio.removeAttribute('src');audio.load();$('seek').disabled=true;$('seek').value=0;$('elapsed').textContent='0:00';$('duration').textContent='—:—'}
