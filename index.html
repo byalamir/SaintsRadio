@@ -84,6 +84,55 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
 
 /* Explicitly suppress the old in-page artist navigation */
 .section-tabs{display:none!important}
+
+/* Saint Michael emblem hero + responsive, uncropped artwork */
+.artist-hero{height:clamp(430px,48vw,610px);background:#000;border:1px solid rgba(201,173,123,.16);border-radius:3px}
+.artist-hero:after{display:none}
+.artist-collage{display:none}
+.hero-copy{inset:0;left:0;bottom:auto;max-width:none;width:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 18px 28px}
+.hero-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:min(100%,1000px);height:100%;max-height:100%;object-fit:contain;object-position:center;padding:8px}
+.hero-actions{position:relative;z-index:2}
+@media(max-width:760px){
+ .site-shell{padding-left:20px;padding-right:20px}
+ .artist-hero{height:clamp(360px,76vw,540px);margin-top:14px}
+ .hero-copy{padding:0 14px 22px}
+ .hero-logo{width:100%;height:100%;padding:6px;object-fit:contain}
+ .hero-actions button{min-height:42px;padding:0 20px}
+ .latest-pin{gap:10px}
+ .release-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .player{padding-left:12px;padding-right:12px}
+}
+@media(max-width:540px){
+ .site-shell{padding-left:14px;padding-right:14px;padding-bottom:125px}
+ .artist-hero{height:clamp(330px,100vw,430px);margin-top:12px}
+ .hero-logo{padding:2px;width:100%;height:100%;object-fit:contain}
+ .hero-copy{padding-bottom:17px}
+ .hero-actions{gap:8px}
+ .hero-actions button{height:40px;padding:0 17px;font-size:12px}
+ .latest-pin{grid-template-columns:1fr;padding:20px 0 22px}
+ .latest-feature{gap:13px}
+ .latest-feature-art{flex-basis:76px;width:76px}
+ .release-grid{grid-template-columns:1fr;gap:16px}
+ .release-card-art{flex-basis:68px;width:68px}
+ .catalog-section{margin:29px 0 36px}
+ .albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .mini-cassette{aspect-ratio:1.25}
+ .sectionheading{gap:10px}
+ .sectionheading h2{font-size:22px}
+ .catalog-count{white-space:nowrap}
+ .player{min-height:82px;padding:9px 10px}
+ .player .player-art{width:42px;height:42px;flex-basis:42px}
+ .player .player-left{min-width:0}
+ .player .player-center{gap:6px}
+ .player .player-right{display:none}
+}
+@media(max-width:380px){
+ .artist-hero{height:330px}
+ .topbar{height:54px}
+ .brand-lockup{letter-spacing:.11em}
+ .player .player-center button{min-width:30px}
+}
+
 </style>
 </head>
 <body>
@@ -93,15 +142,9 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
     <span class="topbar-edition">INDEPENDENT MUSIC</span>
   </nav>
   <section class="artist-hero" id="top" aria-label="St. Michael artist profile">
-    <div class="artist-collage" aria-hidden="true">
-      <div class="collage-panel collage-one"></div><div class="collage-panel collage-two"></div><div class="collage-panel collage-three"></div><div class="collage-panel collage-four"></div><div class="collage-grain"></div>
-    </div>
     <div class="hero-copy" id="overview">
-      <p class="eyebrow mono">ARTIST</p>
-      <h1>St. Michael</h1>
-      <p class="artist-subtitle">Electronic sounds, collected and released independently.</p>
+      <img class="hero-logo" src="./saint-michael-logo.jpg" alt="Saint Michael emblem in antique gold with Arabic calligraphy">
       <div class="hero-actions"><button class="hero-play" id="hero-play" type="button"><span aria-hidden="true">▶</span> Play</button><button class="hero-shuffle" id="hero-shuffle" type="button">Shuffle</button></div>
-      <p class="artist-meta mono">2 RELEASES <span>·</span> 29 TRACKS</p>
     </div>
   </section>
   <section class="latest-pin" id="latest-pin" aria-label="Latest release">
