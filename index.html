@@ -747,6 +747,47 @@ nav.topbar,
   .player .controls .play{width:30px!important;height:30px!important}
 }
 
+
+/* Vertical artwork fill + fade anchored to the lower emblem, not the hero boundary */
+.artist-hero{
+  background:#08090c!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+.artist-hero .hero-logo{
+  width:min(112vw,760px)!important;
+  height:min(112vw,760px)!important;
+  object-fit:fill!important;
+  transform:translate(-50%,-50%) scaleY(1.2)!important;
+  transform-origin:center center!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 69%,rgba(0,0,0,.96) 76%,rgba(0,0,0,.78) 83%,rgba(0,0,0,.42) 91%,rgba(0,0,0,.12) 97%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 69%,rgba(0,0,0,.96) 76%,rgba(0,0,0,.78) 83%,rgba(0,0,0,.42) 91%,rgba(0,0,0,.12) 97%,transparent 100%)!important;
+}
+.artist-hero:after{
+  z-index:4!important;
+  background:linear-gradient(to bottom,transparent 0%,transparent 66%,rgba(8,9,12,.12) 73%,rgba(8,9,12,.38) 82%,rgba(8,9,12,.72) 91%,#08090c 100%)!important;
+}
+.artist-hero .hero-actions{z-index:8!important}
+.latest-pin{
+  margin-top:-1px!important;
+  padding-top:22px!important;
+  background:#08090c!important;
+}
+@media(max-width:540px){
+  .artist-hero{height:clamp(540px,137vw,660px)!important}
+  .artist-hero .hero-logo{
+    width:112vw!important;
+    height:112vw!important;
+    top:42%!important;
+    transform:translate(-50%,-50%) scaleY(1.2)!important;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 68%,rgba(0,0,0,.96) 75%,rgba(0,0,0,.78) 83%,rgba(0,0,0,.4) 91%,rgba(0,0,0,.1) 98%,transparent 100%)!important;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 68%,rgba(0,0,0,.96) 75%,rgba(0,0,0,.78) 83%,rgba(0,0,0,.4) 91%,rgba(0,0,0,.1) 98%,transparent 100%)!important;
+  }
+  .artist-hero:after{
+    background:linear-gradient(to bottom,transparent 0%,transparent 65%,rgba(8,9,12,.14) 73%,rgba(8,9,12,.42) 83%,rgba(8,9,12,.76) 92%,#08090c 100%)!important;
+  }
+}
+
 </style>
 </head>
 <body>
