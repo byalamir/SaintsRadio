@@ -826,6 +826,25 @@ nav.topbar,
 /* Fine-tune hero artwork proportions */
 .artist-hero .hero-logo{transform:translate(-50%,-50%) scale(1.05,1.04)!important}
 
+
+/* Make content surfaces share the exact page canvas */
+:root{--bg:#08090c!important}
+html,body,.site-shell,.catalog-section,.latest-pin,
+.albums,.album,.tracks,.track,.deck,.player:not(.player-glass),
+.latest-feature,.release-card{
+  background-color:#08090c!important;
+}
+.mini-cassette{
+  background:#08090c!important;
+  border-color:rgba(255,255,255,.08)!important;
+}
+.mini-cassette:before{
+  background:linear-gradient(90deg,rgba(0,0,0,.12),transparent 70%)!important;
+}
+.track:hover,.track[aria-pressed=true]{
+  background:rgba(255,255,255,.045)!important;
+}
+
 </style>
 </head>
 <body>
