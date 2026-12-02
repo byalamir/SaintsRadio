@@ -866,7 +866,7 @@ nav.topbar,
       <div class="controls"><button id="previous" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h3v14H5zM19 5v14L8 12z"/></svg></button><button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4.5v15l12-7.5z"/></svg></button><button id="next" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 5h3v14h-3zM5 5v14l11-7z"/></svg></button></div>
       <div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Playback position" disabled><span id="duration">—:—</span></div>
     </div>
-    <div class="player-right"><button id="repeat" class="repeat" aria-pressed="false" aria-label="Repeat off. Click to repeat album." title="Repeat">↻</button><label class="volume-control" aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></label><label class="effects-control"><input id="effects" type="checkbox" checked> Tape sounds</label></div>
+    <div class="player-right"><button id="repeat" class="repeat" aria-pressed="false" aria-label="Repeat off. Click to repeat album." title="Repeat">↻</button><label class="volume-control" aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></label></div>
     <span id="visual-release" hidden>Ballad of the Soul</span><time id="releaseDate" datetime="2026-10-02" hidden>Released October 2, 2026</time><p id="status" class="status" role="status">Choose a release and press play.</p><audio id="audio" preload="metadata"></audio>
   </section>
   <footer><span>Saints Radio · St. Michael<br><button class="install-link" id="install-link" hidden>Add to Home Screen</button></span><span>Independent frequencies.</span></footer>
@@ -1008,7 +1008,7 @@ const albums=[
   ]
  }
 ];
-const $=id=>document.getElementById(id),audio=$('audio');let albumIndex=0,trackIndex=-1,swapping=false,context,repeatMode='off',freshTape=true,starting=false;
+const $=id=>document.getElementById(id),audio=$('audio');let albumIndex=0,trackIndex=-1,swapping=false,repeatMode='off',starting=false;
 audio.volume=.8;
 function render(){
  const newest=[...albums].map((album,index)=>({...album,index})).sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate));
@@ -1048,36 +1048,13 @@ function render(){
  const release=albums[albumIndex].releaseDate;$('releaseDate').dateTime=release;$('releaseDate').textContent='Released '+new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release+'T00:00:00Z'));
  $('albumname').textContent=albums[albumIndex].title;$('visual-release').textContent=albums[albumIndex].title;$('tapeTitle').textContent=albums[albumIndex].title;$('tapeColor').setAttribute('fill',albums[albumIndex].color);
 }
-async function sound(action='stop'){
- if(!$('effects').checked)return;
- try{
-  context??=new(window.AudioContext||window.webkitAudioContext)();
-  if(context.state==='suspended')await context.resume();
-  const t=context.currentTime,level=Number($('volume').value);
-  // A springy low clunk with two short latch impacts, rather than a musical beep.
-  const buffer=context.createBuffer(1,Math.ceil(context.sampleRate*.09),context.sampleRate);
-  const data=buffer.getChannelData(0);
-  for(let n=0;n<data.length;n++)data[n]=(Math.random()*2-1)*Math.exp(-n/(context.sampleRate*.008));
-  const output=context.createGain();output.gain.value=level;output.connect(context.destination);
-  for(const [offset,strength] of [[0,.55],[action==='stop'?.032:.022,.26]]){
-   const source=context.createBufferSource(),filter=context.createBiquadFilter(),gain=context.createGain();
-   source.buffer=buffer;filter.type='bandpass';filter.frequency.value=action==='stop'?1800:2400;filter.Q.value=.65;
-   gain.gain.value=strength;source.connect(filter).connect(gain).connect(output);source.start(t+offset);
-  }
-  const body=context.createOscillator(),bodyGain=context.createGain();
-  body.type='sine';body.frequency.setValueAtTime(action==='stop'?160:210,t);body.frequency.exponentialRampToValueAtTime(65,t+.045);
-  bodyGain.gain.setValueAtTime(.22,t);bodyGain.gain.exponentialRampToValueAtTime(.001,t+.065);
-  body.connect(bodyGain).connect(output);body.start(t);body.stop(t+.07);
-  body.onended=()=>setTimeout(()=>output.disconnect(),100);
- }catch{}
-}
 function clearAudio(){audio.pause();audio.removeAttribute('src');audio.load();$('seek').disabled=true;$('seek').value=0;$('elapsed').textContent='0:00';$('duration').textContent='—:—'}
 async function selectAlbum(i){
  if(i===albumIndex||swapping||starting)return;
- swapping=true;clearAudio();await sound('stop');
+ swapping=true;clearAudio();
  $('deck').classList.add('swapping');
  await new Promise(r=>setTimeout(r,260));
- albumIndex=i;trackIndex=-1;freshTape=true;render();$('now').textContent='Select a track';
+ albumIndex=i;trackIndex=-1;render();$('now').textContent='Select a track';
  $('deck').classList.remove('swapping');
  await new Promise(r=>setTimeout(r,260));
  await sound('play');
@@ -1108,7 +1085,7 @@ audio.onloadedmetadata=()=>{if(Number.isFinite(audio.duration)){$('duration').te
 audio.ontimeupdate=()=>{$('elapsed').textContent=time(audio.currentTime);if(audio.duration)$('seek').value=audio.currentTime/audio.duration*100};
 audio.onplay=()=>{$('deck').classList.add('playing');$('play').innerHTML="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 4h4v16H6zM14 4h4v16h-4z\"/></svg>";$('play').setAttribute('aria-label','Pause')};
 audio.onpause=()=>{$('deck').classList.remove('playing');$('play').innerHTML="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 4.5v15l12-7.5z\"/></svg>";$('play').setAttribute('aria-label','Play')};
-audio.onerror=()=>{if(audio.getAttribute('src'))$('status').textContent='This tape couldn’t load. Try another track.'};
+audio.onerror=()=>{if(audio.getAttribute('src'))$('status').textContent='This track couldn’t load. Try another track.'};
 // Playback proceeds within the selected album; repeat never triggers tape swap sounds.
 function followingTrack(){
  const tracks=albums[albumIndex].tracks;
