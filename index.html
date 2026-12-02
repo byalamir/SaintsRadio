@@ -939,7 +939,7 @@ html,body,.site-shell,.catalog-section,.latest-pin,
     <div class="sectionheading"><div><p class="eyebrow mono">FULL DISCOGRAPHY</p><h2>Albums</h2></div><span class="catalog-count mono">02 ALBUMS</span></div>
     <div id="albums" class="albums"></div>
   </section>
-  <div id="tracks" hidden></div>
+  <div id="tracks" class="tracks" hidden></div>
   <section class="catalog-section" id="singles-section" aria-label="Singles">
     <div class="sectionheading"><div><p class="eyebrow mono">NON-ALBUM RELEASES</p><h2>Singles</h2></div><span class="catalog-count mono">0 SINGLES</span></div>
     <div class="empty-singles">No singles released yet.</div>
@@ -1135,35 +1135,64 @@ function render(){
 }
 function clearAudio(){audio.pause();audio.removeAttribute('src');audio.load();$('seek').disabled=true;$('seek').value=0;$('elapsed').textContent='0:00';$('duration').textContent='—:—'}
 async function selectAlbum(i){
- if(i===albumIndex||swapping||starting)return;
- swapping=true;clearAudio();
- $('deck').classList.add('swapping');
- await new Promise(r=>setTimeout(r,260));
- albumIndex=i;trackIndex=-1;render();$('now').textContent='Select a track';
- $('deck').classList.remove('swapping');
- await new Promise(r=>setTimeout(r,260));
- await sound('play');
- $('status').textContent='Tape loaded. Pick a track.';swapping=false;
+ if(swapping)return;
+ const changed=i!==albumIndex;
+ if(changed){swapping=true;audio.pause();clearAudio();albumIndex=i;trackIndex=-1;}
+ render();
+ $('tracks').hidden=false;
+ $('now').textContent='Choose a track';
+ $('status').textContent='Select a track from '+albums[albumIndex].title+'.';
+ if(changed)swapping=false;
+ requestAnimationFrame(()=>$('tracks').scrollIntoView({behavior:'smooth',block:'start'}));
 }
-async function selectTrack(i){if(swapping||starting)return;audio.pause();trackIndex=i;render();const track=albums[albumIndex].tracks[i];$('now').textContent=track.title;if(!track.src){clearAudio();$('status').textContent='This is a placeholder. Audio is coming soon.';return}audio.src=track.src;await start()}
+async function selectTrack(i){
+ if(swapping)return;
+ const track=albums[albumIndex].tracks[i];
+ if(!track)return;
+ audio.pause();trackIndex=i;render();$('now').textContent=track.title;
+ if(!track.src){clearAudio();$('status').textContent='Audio is not available for this track yet.';return}
+ audio.src=track.src;
+ await start();
+}
 async function start(){
- if(starting||swapping)return;
- starting=true;
+ if(swapping)return;
  try{
-  if(freshTape&&$('effects').checked){
-   $('status').textContent='Starting the tape…';
-   await sound('play');
-   await new Promise(resolve=>setTimeout(resolve,240));
-  }
   await audio.play();
-  freshTape=false;
   $('status').textContent='Now playing.';
- }catch{$('status').textContent='Couldn’t play this track. Try again.'}
- finally{starting=false}
+ }catch(error){
+  $('status').textContent='Couldn’t play this track. Check the audio file and try again.';
+ }
 }
-$('hero-play').onclick=()=>$('play').click();$('hero-shuffle').onclick=()=>{const available=albums[albumIndex].tracks.map((t,i)=>t.src?i:-1).filter(i=>i>=0);if(available.length){const pick=available[Math.floor(Math.random()*available.length)];selectTrack(pick)}};
-$('play').onclick=()=>{if(swapping||starting)return;if(trackIndex<0){selectTrack(0);return}if(!albums[albumIndex].tracks[trackIndex].src){$('status').textContent='We’ll add the first test track soon.';return}if(audio.paused)start();else audio.pause()};
-$('previous').onclick=()=>selectTrack(Math.max(0,trackIndex-1));$('next').onclick=()=>selectTrack((trackIndex+1)%albums[albumIndex].tracks.length);
+function playableTracks(){
+ return albums.flatMap((album,albumIdx)=>album.tracks.map((track,trackIdx)=>({albumIdx,trackIdx,track})).filter(item=>item.track.src));
+}
+function playCurrentAlbumFirst(){
+ const first=albums[albumIndex].tracks.findIndex(track=>track.src);
+ if(first>=0)selectTrack(first);
+}
+$('hero-play').onclick=playCurrentAlbumFirst;
+$('hero-shuffle').onclick=()=>{
+ const available=playableTracks();
+ if(!available.length)return;
+ const pick=available[Math.floor(Math.random()*available.length)];
+ if(pick.albumIdx!==albumIndex)selectAlbum(pick.albumIdx).then(()=>selectTrack(pick.trackIdx));
+ else selectTrack(pick.trackIdx);
+};
+$('play').onclick=()=>{
+ if(swapping)return;
+ if(trackIndex<0){playCurrentAlbumFirst();return}
+ if(audio.paused)start();else audio.pause();
+};
+$('previous').onclick=()=>{
+ const tracks=albums[albumIndex].tracks;
+ let i=trackIndex-1;while(i>=0&&!tracks[i].src)i--;
+ if(i>=0)selectTrack(i);
+};
+$('next').onclick=()=>{
+ const tracks=albums[albumIndex].tracks;
+ let i=trackIndex+1;while(i<tracks.length&&!tracks[i].src)i++;
+ if(i<tracks.length)selectTrack(i);
+};
 $('volume').oninput=e=>audio.volume=Number(e.target.value);$('seek').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/100};
 const time=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 audio.onloadedmetadata=()=>{if(Number.isFinite(audio.duration)){$('duration').textContent=time(audio.duration);$('seek').disabled=false}};
