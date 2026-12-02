@@ -45,7 +45,7 @@
 .controls{display:flex;align-items:center;justify-content:flex-start;gap:17px;margin:8px 0 12px}.controls button{display:grid;place-items:center;width:36px;height:36px;border:0;background:transparent;color:#e6e3dc;font-size:20px}.controls .play{width:43px;height:43px;border-radius:50%;background:#f0ede6;color:#16171a}.controls svg{width:19px;height:19px;fill:currentColor;display:block}
 .player-options{display:flex;align-items:center;gap:18px}.repeat{margin:0;padding:7px 11px;border:1px solid rgba(255,255,255,.15);border-radius:20px;background:transparent;color:#b8b8bd;font-size:11px}.repeat[aria-pressed=true]{background:rgba(207,180,132,.18);border-color:rgba(207,180,132,.5);color:#e5d1ad}.preferences{display:flex;align-items:center;justify-content:flex-start;gap:17px;color:#a2a3a8;font-size:12px}.preferences label{display:flex;align-items:center;gap:6px}.preferences input[type=range]{width:65px;accent-color:var(--gold)}.preferences input[type=checkbox]{accent-color:var(--gold)}.status{font-size:11px;color:#999aa0;min-height:15px;margin:12px 0 0}
 footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:19px;color:#83848b;font-size:11px}footer span:last-child{font:italic 14px Georgia,serif}.install-link{border:0;background:none;color:#aaa;text-decoration:underline;padding:8px 0;font-size:12px}
-.install-card{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:16px;right:16px;max-width:370px;margin:auto;background:rgba(28,29,34,.97);color:#f2f0ea;border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 6px 24px #0008;padding:18px 40px 18px 18px;z-index:10;backdrop-filter:blur(22px)}.install-card[hidden]{display:none}.install-card h2{font:20px Georgia,serif;margin:0 0 8px}.install-card p{font-size:14px;line-height:1.5;margin:0 0 12px;color:#c4c3c0}.install-card button{min-height:40px}.install-action{background:#f0ede6;color:#17181b;border:0;border-radius:4px;padding:8px 12px;font-size:14px}.install-close{position:absolute;right:6px;top:6px;border:0;background:transparent;color:#f0ede6;font-size:24px;width:32px}.install-link{color:#aaa}body.install-visible{padding-bottom:190px}
+.install-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(3,4,6,.76);backdrop-filter:blur(9px)}.install-overlay[hidden]{display:none}.install-card{position:relative;width:min(440px,100%);margin:auto;padding:30px 26px 26px;background:#17181d;color:#f2f0ea;border:1px solid rgba(201,173,123,.35);border-radius:8px;box-shadow:0 24px 90px #000b;text-align:center}.install-card h2{font:26px Georgia,serif;margin:0 24px 10px}.install-card p{font-size:14px;line-height:1.6;margin:0 0 18px;color:#c4c3c0}.install-card button{min-height:40px}.install-close{position:absolute;right:9px;top:8px;border:0;background:transparent;color:#f0ede6;font-size:26px;width:34px}.install-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 16px}.install-option{border:1px solid rgba(255,255,255,.2);border-radius:4px;background:#222329;color:#ddd;padding:10px 12px;font-size:13px}.install-option[aria-pressed=true]{border-color:var(--gold);color:#f0d9b1;background:rgba(201,173,123,.12)}.install-action{width:100%;background:#f0ede6;color:#17181b;border:0;border-radius:4px;padding:10px 14px;font-size:14px;font-weight:650}.install-action[hidden]{display:none}.install-note{font-size:11px!important;color:#898a91!important;margin:14px 0 0!important}
 @media(max-width:760px){.site-shell{padding:0 22px 100px}.topbar{height:60px}.topbar-edition{display:none}.top-links{gap:17px}.artist-hero{height:440px;margin-top:16px}.hero-copy{left:28px;bottom:34px}.artist-hero h1{font-size:clamp(58px,11vw,82px)}.albums{gap:17px}.mini-cassette{padding:14px}.player{padding:19px}.sectionheading h2{font-size:24px}}
 @media(max-width:540px){.site-shell{padding:0 15px 90px}.brand-lockup{font-size:10px;gap:7px}.brand-symbol{width:24px;height:24px}.top-links{gap:12px}.top-links a{font-size:11px}.artist-hero{height:420px;border-radius:2px}.artist-collage{grid-template-columns:1.15fr .8fr 1fr}.collage-four{display:none}.hero-copy{left:21px;right:18px;bottom:28px}.artist-subtitle{font-size:13px;max-width:300px}.artist-meta{font-size:9px}.section-tabs{height:53px;gap:22px}.section-tabs a{font-size:12px}.catalog-section{margin:32px 0 40px}.sectionheading h2{font-size:23px}.albums{grid-template-columns:1fr 1fr;gap:14px}.mini-cassette{aspect-ratio:1.35;padding:11px}.mini-cassette:after{font-size:18px}.albumtitle{font-size:12px}.albumtype{font-size:10px}.player{margin:32px 0 40px;padding:16px 13px}.player-heading h2{font-size:16px}.live-indicator{font-size:8px}.deck{min-height:82px;padding:12px}.visual-disc{width:48px;height:48px}.visual-copy strong{font-size:17px}.player-options{align-items:flex-start;flex-direction:column;gap:10px}.preferences{gap:12px;font-size:11px}.preferences input[type=range]{width:55px}.track{padding:13px 8px;font-size:12px}.catalog-count{font-size:8px}footer{gap:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -958,7 +958,7 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   </section>
   
 </main>
-<aside id="install-card" class="install-card" aria-labelledby="install-title" hidden><button id="install-close" class="install-close" aria-label="Dismiss installation suggestion">×</button><h2 id="install-title">Keep Saints Radio close.</h2><p id="install-copy">Add it to your Home Screen for a little listening room of your own.</p><button id="install-action" class="install-action">Add to Home Screen</button></aside>
+<div id="install-overlay" class="install-overlay" hidden><section id="install-card" class="install-card" role="dialog" aria-modal="true" aria-labelledby="install-title" aria-describedby="install-copy"><button id="install-close" class="install-close" aria-label="Close installation suggestion">×</button><h2 id="install-title">Keep Saints Radio close.</h2><p id="install-copy">Add Saints Radio to your Home Screen for a little listening room of your own.</p><div class="install-options"><button type="button" class="install-option" id="install-ios" aria-pressed="true">iPhone</button><button type="button" class="install-option" id="install-android" aria-pressed="false">Android</button></div><button id="install-action" class="install-action" hidden>Install Saints Radio</button><p class="install-note">This suggestion only appears when Saints Radio isn’t already installed.</p></section></div>
 <script>
 // Replace placeholder track titles and add an audio path, e.g. src: 'audio/song.mp3'.
 const albums=[
@@ -1260,30 +1260,46 @@ if('mediaSession' in navigator){
 
 
 (function setupInstall(){
- const card=$('install-card'),link=$('install-link'),copy=$('install-copy'),action=$('install-action');
- const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const overlay=$('install-overlay'),copy=$('install-copy'),action=$('install-action');
+ const iosButton=$('install-ios'),androidButton=$('install-android');
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
  const mobile=()=>matchMedia('(max-width: 900px)').matches&&matchMedia('(pointer: coarse)').matches;
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const android=/Android/i.test(navigator.userAgent);
- let deferred=null,dismissed=false,ready=false;
+ let deferred=null,dismissed=false,ready=false,platform=ios?'ios':'android';
  try{dismissed=Date.now()-Number(localStorage.getItem('saints-radio-install-dismissed')||0)<30*86400000}catch{}
- const hide=()=>{card.hidden=true;document.body.classList.remove('install-visible')};
- const show=(manual=false)=>{
-  if(standalone()||!mobile()||(!manual&&dismissed))return;
-  if(ios){copy.textContent='In Safari, open Share, then choose Add to Home Screen. If offered, turn on Open as Web App.';action.hidden=true}
-  else if(deferred){copy.textContent='Add Saints Radio to your Home Screen for quick access to your tapes.';action.hidden=false}
-  else{copy.textContent=android?'In Chrome, tap the three-dot menu (⋮), then Add to Home screen or Install app. Confirm Add or Install. In Samsung Internet, open the menu (☰) and choose Add page to → Home screen.':'Open your browser menu and look for Install app or Add to Home Screen.';action.hidden=true}
-  card.hidden=false;document.body.classList.add('install-visible');
+ const hide=()=>{overlay.hidden=true};
+ const show=()=>{
+  if(standalone()||!mobile()||dismissed)return;
+  overlay.hidden=false;
+  choosePlatform(platform);
  };
+ function choosePlatform(which){
+  platform=which;
+  iosButton.setAttribute('aria-pressed',String(which==='ios'));
+  androidButton.setAttribute('aria-pressed',String(which==='android'));
+  if(which==='ios'){
+   copy.textContent='On your iPhone: open this page in Safari, tap the Share button, scroll down, then choose “Add to Home Screen.” Tap Add to finish.';
+   action.hidden=true;
+  }else if(deferred){
+   copy.textContent='Install Saints Radio directly from your browser. Your music and releases will be ready from your Home Screen.';
+   action.hidden=false;
+  }else{
+   copy.textContent='On Android: in Chrome, tap the three-dot menu (⋮), choose “Install app” or “Add to Home screen,” then confirm. In Samsung Internet, open the menu (☰), choose “Add page to,” then “Home screen.”';
+   action.hidden=true;
+  }
+ }
  $('install-close').onclick=()=>{hide();dismissed=true;try{localStorage.setItem('saints-radio-install-dismissed',String(Date.now()))}catch{}};
- link.onclick=()=>show(true);
+ iosButton.onclick=()=>choosePlatform('ios');
+ androidButton.onclick=()=>choosePlatform('android');
  action.onclick=async()=>{
-  if(!deferred)return;const prompt=deferred;deferred=null;
-  try{await prompt.prompt();const result=await prompt.userChoice;hide();if(result.outcome==='dismissed')$('install-close').onclick()}catch{hide()}
+  if(!deferred)return;
+  const prompt=deferred;deferred=null;
+  try{await prompt.prompt();await prompt.userChoice;hide()}catch{}
  };
- window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferred=event;if(ready)show()});
- window.addEventListener('appinstalled',()=>{deferred=null;hide();link.hidden=true});
- setTimeout(()=>{ready=true;if(mobile()&&!standalone()){link.hidden=false;if(ios||android||deferred)show()}},8000);
-})();
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferred=event;if(ready&&!standalone()&&!dismissed&&mobile())show();if(platform==='android'&&!overlay.hidden)choosePlatform('android')});
+ window.addEventListener('appinstalled',()=>{deferred=null;hide()});
+ setTimeout(()=>{ready=true;if(!standalone()&&mobile())show()},8000);
+})();;
 
 </script></body></html>
