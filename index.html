@@ -906,6 +906,9 @@ html,body,.site-shell,.catalog-section,.latest-pin,
  .albumtype,.release-card-copy span{font-size:10px}
 }
 
+
+/* Requested cleanup: keep only the top latest-release label. */
+.eyebrow,.catalog-count{display:none!important}
 </style>
 </head>
 <body>
@@ -953,7 +956,7 @@ html,body,.site-shell,.catalog-section,.latest-pin,
     <div class="player-right"><button id="repeat" class="repeat" aria-pressed="false" aria-label="Repeat off. Click to repeat album." title="Repeat">↻</button><label class="volume-control" aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></label></div>
     <span id="visual-release" hidden>Ballad of the Soul</span><time id="releaseDate" datetime="2026-10-02" hidden>Released October 2, 2026</time><p id="status" class="status" role="status">Choose a release and press play.</p><audio id="audio" preload="metadata"></audio>
   </section>
-  <footer><span>Saints Radio · St. Michael<br><button class="install-link" id="install-link" hidden>Add to Home Screen</button></span><span>Independent frequencies.</span></footer>
+  
 </main>
 <aside id="install-card" class="install-card" aria-labelledby="install-title" hidden><button id="install-close" class="install-close" aria-label="Dismiss installation suggestion">×</button><h2 id="install-title">Keep Saints Radio close.</h2><p id="install-copy">Add it to your Home Screen for a little listening room of your own.</p><button id="install-action" class="install-action">Add to Home Screen</button></aside>
 <script>
@@ -1125,7 +1128,7 @@ function render(){
   const art=document.createElement('span');art.className='release-card-art';art.setAttribute('aria-hidden','true');art.style.backgroundImage=`url("${album.cover}")`;art.style.backgroundSize='cover';art.style.backgroundPosition='center';
   const copy=document.createElement('span');copy.className='release-card-copy';const title=document.createElement('strong');title.textContent=album.title;const detail=document.createElement('span');detail.textContent='Album · '+dateLabel(album.releaseDate);copy.append(title,detail);button.append(art,copy);button.onclick=()=>selectAlbum(album.index);return button;
  }));
- $('albums').replaceChildren(...albums.map((album,i)=>{const button=document.createElement('button');button.className='album';button.setAttribute('aria-pressed',i===albumIndex);button.innerHTML=`<span class="mini-cassette"><img src="${album.cover}" alt="${album.title} album cover" loading="lazy"></span><span class="albumtitle"></span><span class="albumtype"></span>`;button.querySelector('.mini-cassette').setAttribute('data-title',album.title);button.querySelector('.name').textContent=album.title;button.querySelector('.albumtitle').textContent=album.title;button.querySelector('.albumtype').textContent=album.type;button.onclick=()=>selectAlbum(i);return button}));
+ $('albums').replaceChildren(...albums.map((album,i)=>{const button=document.createElement('button');button.className='album';button.setAttribute('aria-pressed',i===albumIndex);button.innerHTML=`<span class="mini-cassette"><img src="${album.cover}" alt="${album.title} album cover" loading="lazy"></span><span class="albumtitle"></span><span class="albumtype"></span>`;button.querySelector('.mini-cassette').setAttribute('data-title',album.title);button.querySelector('.albumtitle').textContent=album.title;button.querySelector('.albumtype').textContent=album.type;button.onclick=()=>selectAlbum(i);return button}));
  $('tracks').replaceChildren(...albums[albumIndex].tracks.map((track,i)=>{const button=document.createElement('button');button.className='track';button.setAttribute('aria-pressed',i===trackIndex);button.innerHTML=`<span class="tracknum">${String(i+1).padStart(2,'0')}</span><span class="tracktitle"></span><span class="badge"></span>`;button.querySelector('.tracktitle').textContent=track.title;button.querySelector('.badge').textContent=track.src?'PLAY':'NO AUDIO YET';button.onclick=()=>selectTrack(i);return button}));
  const release=albums[albumIndex].releaseDate;$('deck').style.backgroundImage=`url("${albums[albumIndex].cover}")`;$('deck').style.backgroundSize='cover';$('deck').style.backgroundPosition='center';$('deck').querySelector('.art-mark').hidden=true;$('releaseDate').dateTime=release;$('releaseDate').textContent='Released '+new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release+'T00:00:00Z'));
  $('albumname').textContent=albums[albumIndex].title;$('visual-release').textContent=albums[albumIndex].title;$('tapeTitle').textContent=albums[albumIndex].title;$('tapeColor').setAttribute('fill',albums[albumIndex].color);
