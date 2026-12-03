@@ -963,21 +963,29 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   -webkit-backdrop-filter:blur(24px) saturate(180%)!important;
   backdrop-filter:blur(24px) saturate(180%)!important;
 }
-.artist-hero .hero-actions button#hero-play svg,
+.artist-hero .hero-actions button#hero-play svg{
+  display:block!important;flex:none!important;
+  width:42px!important;height:42px!important;
+  margin:0!important;padding:0!important;
+  fill:#101114!important;stroke:none!important;
+  filter:none!important;mix-blend-mode:normal!important;
+  transform:translateX(-2.5px)!important;
+  pointer-events:none!important;
+}
+.artist-hero .hero-actions button#hero-play svg path{
+  fill:#101114!important;stroke:none!important;
+}
 .artist-hero .hero-actions button#hero-shuffle img{
-  display:block!important;
-  flex:none!important;
+  display:block!important;flex:none!important;
   background:transparent!important;
   filter:invert(1)!important;
   mix-blend-mode:screen!important;
-  width:36px!important;height:36px!important;
-  min-width:36px!important;min-height:36px!important;
-  max-width:36px!important;max-height:36px!important;
-  object-fit:contain!important;
-  object-position:center!important;
+  width:42px!important;height:42px!important;
+  min-width:42px!important;min-height:42px!important;
+  max-width:42px!important;max-height:42px!important;
+  object-fit:contain!important;object-position:center!important;
   margin:0!important;padding:0!important;
-  transform:none!important;
-  pointer-events:none!important;
+  transform:none!important;pointer-events:none!important;
 }
 .artist-hero .hero-actions button#hero-shuffle svg{
   position:static!important;
