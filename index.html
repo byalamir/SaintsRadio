@@ -964,6 +964,18 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   backdrop-filter:blur(24px) saturate(180%)!important;
 }
 .artist-hero .hero-actions button#hero-play svg,
+.artist-hero .hero-actions button#hero-shuffle img{
+  display:block!important;
+  flex:none!important;
+  width:28px!important;height:28px!important;
+  min-width:28px!important;min-height:28px!important;
+  max-width:28px!important;max-height:28px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0!important;padding:0!important;
+  transform:none!important;
+  pointer-events:none!important;
+}
 .artist-hero .hero-actions button#hero-shuffle svg{
   position:static!important;
   inset:auto!important;
@@ -1021,9 +1033,7 @@ html,body,.site-shell,.catalog-section,.latest-pin,
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 4.9c0-1.15 1.25-1.86 2.24-1.27l12.1 7.1a1.48 1.48 0 0 1 0 2.54l-12.1 7.1c-.99.59-2.24-.12-2.24-1.27V4.9Z"/></svg>
         </button>
         <button class="hero-shuffle" id="hero-shuffle" type="button" aria-label="Shuffle" title="Shuffle">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M16 3h5v5M21 3 14.2 9.8M3 6h2.5c1.6 0 2.5.5 3.4 1.9l1.2 1.8M14 14.3l1.1 1.8c.9 1.4 1.8 1.9 3.4 1.9H21M16 16l5 5M21 16v5"/>
-          </svg>
+          <img src="./Icons/shuffle%20button.png" alt="" aria-hidden="true">
         </button>
       </div>
     </div>
