@@ -1227,6 +1227,21 @@ const albums=[
    }
   ]
  }
+ ,
+ {
+  "title": "Look Away",
+  "releaseDate": "2026-12-02",
+  "color": "#59664b",
+  "cover": "./album-covers/look-away.jpeg",
+  "type": "Single",
+  "isSingle": true,
+  "tracks": [
+   {
+    "title": "Look Away",
+    "src": "audio/Singles/Look%20Away%20Ver2.mp3"
+   }
+  ]
+ }
 ];
 const $=id=>document.getElementById(id),audio=$('audio');let albumIndex=0,trackIndex=-1,swapping=false,repeatMode='off',starting=false;
 audio.volume=.8;
@@ -1240,7 +1255,7 @@ function render(){
   const art=document.createElement('span');art.className='latest-feature-art';art.setAttribute('aria-hidden','true');art.style.backgroundImage=`url("${latest.cover}")`;
   const copy=document.createElement('div');copy.className='latest-feature-copy';
   const title=document.createElement('strong');title.textContent=latest.title;
-  const detail=document.createElement('span');detail.textContent='Album · '+dateLabel(latest.releaseDate);
+  const detail=document.createElement('span');detail.textContent=(latest.isSingle?'Single':'Album')+' · '+dateLabel(latest.releaseDate);
   const play=document.createElement('button');play.type='button';play.textContent='Play release';play.onclick=()=>{selectAlbum(latest.index).then(()=>selectTrack(0))};
   copy.append(title,detail,play);feature.append(art,copy);
  }
@@ -1257,9 +1272,21 @@ function render(){
  $('latest-releases').replaceChildren(...newest.map(album=>{
   const button=document.createElement('button');button.className='release-card';button.type='button';
   const art=document.createElement('span');art.className='release-card-art';art.setAttribute('aria-hidden','true');art.style.backgroundImage=`url("${album.cover}")`;art.style.backgroundSize='cover';art.style.backgroundPosition='center';
-  const copy=document.createElement('span');copy.className='release-card-copy';const title=document.createElement('strong');title.textContent=album.title;const detail=document.createElement('span');detail.textContent='Album · '+dateLabel(album.releaseDate);copy.append(title,detail);button.append(art,copy);button.onclick=()=>selectAlbum(album.index);return button;
+  const copy=document.createElement('span');copy.className='release-card-copy';const title=document.createElement('strong');title.textContent=album.title;const detail=document.createElement('span');detail.textContent=(album.isSingle?'Single':'Album')+' · '+dateLabel(album.releaseDate);copy.append(title,detail);button.append(art,copy);button.onclick=()=>selectAlbum(album.index);return button;
  }));
- $('albums').replaceChildren(...albums.map((album,i)=>{const button=document.createElement('button');button.className='album';button.setAttribute('aria-pressed',i===albumIndex);button.innerHTML=`<span class="mini-cassette"><img src="${album.cover}" alt="${album.title} album cover" loading="lazy"></span><span class="albumtitle"></span><span class="albumtype"></span>`;button.querySelector('.mini-cassette').setAttribute('data-title',album.title);button.querySelector('.albumtitle').textContent=album.title;button.querySelector('.albumtype').textContent=album.type;button.onclick=()=>selectAlbum(i);return button}));
+ $('albums').replaceChildren(...albums.map((album,i)=>({album,i})).filter(item=>!item.album.isSingle).map(({album,i})=>{const button=document.createElement('button');button.className='album';button.setAttribute('aria-pressed',i===albumIndex);button.innerHTML=`<span class="mini-cassette"><img src="${album.cover}" alt="${album.title} album cover" loading="lazy"></span><span class="albumtitle"></span><span class="albumtype"></span>`;button.querySelector('.mini-cassette').setAttribute('data-title',album.title);button.querySelector('.albumtitle').textContent=album.title;button.querySelector('.albumtype').textContent=album.type;button.onclick=()=>selectAlbum(i);return button}));
+ const singles=albums.map((album,index)=>({...album,index})).filter(item=>item.isSingle).sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate));
+ $('singles-section').querySelector('.empty-singles')?.remove();
+ const singlesGrid=$('singles-section').querySelector('.release-grid')||document.createElement('div');
+ singlesGrid.className='release-grid';
+ singlesGrid.replaceChildren(...singles.map(single=>{
+  const button=document.createElement('button');button.className='release-card';button.type='button';
+  const art=document.createElement('span');art.className='release-card-art';art.setAttribute('aria-hidden','true');art.style.backgroundImage=`url("${single.cover}")`;art.style.backgroundSize='cover';art.style.backgroundPosition='center';
+  const copy=document.createElement('span');copy.className='release-card-copy';const title=document.createElement('strong');title.textContent=single.title;const detail=document.createElement('span');detail.textContent='Single · '+dateLabel(single.releaseDate);copy.append(title,detail);button.append(art,copy);
+  button.onclick=()=>selectAlbum(single.index).then(()=>selectTrack(0));return button;
+ }));
+ if(!singlesGrid.parentElement)$('singles-section').append(singlesGrid);
+ $('singles-section').querySelector('.catalog-count').textContent=singles.length+' SINGLES';
  $('tracks').replaceChildren(...albums[albumIndex].tracks.map((track,i)=>{const button=document.createElement('button');button.className='track';button.setAttribute('aria-pressed',i===trackIndex);button.innerHTML=`<span class="tracknum">${String(i+1).padStart(2,'0')}</span><span class="tracktitle"></span><span class="badge"></span>`;button.querySelector('.tracktitle').textContent=track.title;button.querySelector('.badge').textContent=track.src?'PLAY':'NO AUDIO YET';button.onclick=()=>selectTrack(i);return button}));
  const release=albums[albumIndex].releaseDate;$('deck').style.backgroundImage=`url("${albums[albumIndex].cover}")`;$('deck').style.backgroundSize='cover';$('deck').style.backgroundPosition='center';$('deck').querySelector('.art-mark').hidden=true;$('releaseDate').dateTime=release;$('releaseDate').textContent='Released '+new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release+'T00:00:00Z'));
  $('albumname').textContent=albums[albumIndex].title;$('visual-release').textContent=albums[albumIndex].title;$('tapeTitle').textContent=albums[albumIndex].title;$('tapeColor').setAttribute('fill',albums[albumIndex].color);
