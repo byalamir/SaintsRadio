@@ -1229,6 +1229,92 @@ const albums=[
  }
  ,
  {
+  "title": "Before The Image Fades",
+  "releaseDate": "2026-12-10",
+  "color": "#665b50",
+  "cover": "./album-covers/Before%20the%20Image%20Fades%20cover.jpeg",
+  "type": "20 tracks / original score",
+  "tracks": [
+    {
+      "title": "Town From Somewhere",
+      "src": "audio/Before%20The%20Image%20Fades/01.Act%20I_%20Town%20From%20Somewhere.mp3"
+    },
+    {
+      "title": "Her Photograph",
+      "src": "audio/Before%20The%20Image%20Fades/02.Her%20Photograph.mp3"
+    },
+    {
+      "title": "Moving Through the Streets",
+      "src": "audio/Before%20The%20Image%20Fades/03.Moving%20Through%20the%20Streets.mp3"
+    },
+    {
+      "title": "Everybody Knew Her_",
+      "src": "audio/Before%20The%20Image%20Fades/04.Everybody%20Knew%20Her_.mp3"
+    },
+    {
+      "title": "The Last Evening",
+      "src": "audio/Before%20The%20Image%20Fades/05.The%20Last%20Evening.mp3"
+    },
+    {
+      "title": "No One Saw Anything",
+      "src": "audio/Before%20The%20Image%20Fades/06.No%20One%20Saw%20Anything.mp3"
+    },
+    {
+      "title": "ACT II_ DIFFERENT STORIES",
+      "src": "audio/Before%20The%20Image%20Fades/07.ACT%20II_%20DIFFERENT%20STORIES.mp3"
+    },
+    {
+      "title": "The Room Upstairs",
+      "src": "audio/Before%20The%20Image%20Fades/08.The%20Room%20Upstairs.mp3"
+    },
+    {
+      "title": "An False Persona",
+      "src": "audio/Before%20The%20Image%20Fades/09.An%20False%20Persona.mp3"
+    },
+    {
+      "title": "The River Kept Secrets"
+    },
+    {
+      "title": "The River Kept Secrets"
+    },
+    {
+      "title": "Our Unreliable Witness"
+    },
+    {
+      "title": "Things We Leave Unsaid",
+      "src": "audio/Before%20The%20Image%20Fades/013.Things%20We%20Leave%20Unsaid.mp3"
+    },
+    {
+      "title": "ACT III_ EVERYONE HAS A SHADOW",
+      "src": "audio/Before%20The%20Image%20Fades/014.ACT%20III_%20EVERYONE%20HAS%20A%20SHADOW.mp3"
+    },
+    {
+      "title": "The Girl in the Frame",
+      "src": "audio/Before%20The%20Image%20Fades/015.The%20Girl%20in%20the%20Frame.mp3"
+    },
+    {
+      "title": "A Beautiful Lie",
+      "src": "audio/Before%20The%20Image%20Fades/016.A%20Beautiful%20Lie.mp3"
+    },
+    {
+      "title": "Unlikely Confession",
+      "src": "audio/Before%20The%20Image%20Fades/017.Unlikely%20Confession.mp3"
+    },
+    {
+      "title": "Before the Image Fades",
+      "src": "audio/Before%20The%20Image%20Fades/018.Before%20the%20Image%20Fades.mp3"
+    },
+    {
+      "title": "Credits",
+      "src": "audio/Before%20The%20Image%20Fades/019.Credits.mp3"
+    },
+    {
+      "title": "Who Really Knew (Bonus Track)",
+      "src": "audio/Before%20The%20Image%20Fades/020.Who%20Really%20Knew%20(Bonus%20Track).mp3"
+    }
+  ]
+},
+ {
   "title": "Look Away",
   "releaseDate": "2026-12-02",
   "color": "#59664b",
@@ -1292,8 +1378,9 @@ function render(){
  $('albumname').textContent=albums[albumIndex].title;$('visual-release').textContent=albums[albumIndex].title;$('tapeTitle').textContent=albums[albumIndex].title;$('tapeColor').setAttribute('fill',albums[albumIndex].color);
 }
 function clearAudio(){audio.pause();audio.removeAttribute('src');audio.load();$('seek').disabled=true;$('seek').value=0;$('elapsed').textContent='0:00';$('duration').textContent='—:—'}
-async function selectAlbum(i){
+async function selectAlbum(i,keepShuffle=false){
  if(swapping)return;
+ if(!keepShuffle)shuffleQueue=null;
  const changed=i!==albumIndex;
  if(changed){swapping=true;audio.pause();clearAudio();albumIndex=i;trackIndex=-1;}
  render();
@@ -1303,8 +1390,9 @@ async function selectAlbum(i){
  if(changed)swapping=false;
  requestAnimationFrame(()=>$('tracks').scrollIntoView({behavior:'smooth',block:'start'}));
 }
-async function selectTrack(i){
+async function selectTrack(i,keepShuffle=false){
  if(swapping)return;
+ if(!keepShuffle)shuffleQueue=null;
  const track=albums[albumIndex].tracks[i];
  if(!track)return;
  audio.pause();trackIndex=i;render();$('now').textContent=track.title;
@@ -1324,6 +1412,13 @@ async function start(){
 function playableTracks(){
  return albums.flatMap((album,albumIdx)=>album.tracks.map((track,trackIdx)=>({albumIdx,trackIdx,track})).filter(item=>item.track.src));
 }
+let shuffleQueue=null,shufflePosition=-1;
+async function playShuffleItem(position){
+ const item=shuffleQueue?.[position];if(!item)return;
+ shufflePosition=position;
+ if(item.albumIdx!==albumIndex)await selectAlbum(item.albumIdx,true);
+ await selectTrack(item.trackIdx,true);
+}
 function playCurrentAlbumFirst(){
  const first=albums[albumIndex].tracks.findIndex(track=>track.src);
  if(first>=0)selectTrack(first);
@@ -1332,9 +1427,9 @@ $('hero-play').onclick=playCurrentAlbumFirst;
 $('hero-shuffle').onclick=()=>{
  const available=playableTracks();
  if(!available.length)return;
- const pick=available[Math.floor(Math.random()*available.length)];
- if(pick.albumIdx!==albumIndex)selectAlbum(pick.albumIdx).then(()=>selectTrack(pick.trackIdx));
- else selectTrack(pick.trackIdx);
+ shuffleQueue=[...available];
+ for(let i=shuffleQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffleQueue[i],shuffleQueue[j]]=[shuffleQueue[j],shuffleQueue[i]];}
+ playShuffleItem(0);
 };
 $('play').onclick=()=>{
  if(swapping)return;
@@ -1375,6 +1470,11 @@ $('repeat').onclick=()=>{
  $('repeat').setAttribute('aria-label','Repeat '+repeatMode+'. Click to repeat '+next[repeatMode]+'.');
 };
 audio.onended=()=>{
+ if(shuffleQueue){
+  if(shufflePosition+1<shuffleQueue.length)playShuffleItem(shufflePosition+1);
+  else{shuffleQueue=null;shufflePosition=-1;$('status').textContent='Shuffle complete — all available tracks played.';}
+  return;
+ }
  const next=followingTrack();
  if(next>=0&&albums[albumIndex].tracks[next]?.src){
   if(next===trackIndex){audio.currentTime=0;start()}else selectTrack(next);
