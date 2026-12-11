@@ -1168,7 +1168,7 @@ html,body,.site-shell,.catalog-section,.latest-pin,
     <div class="empty-singles">No singles released yet.</div>
   </section>
   <section class="player" aria-label="Music player" title="Open full player">
-    <div class="player-left" role="button" tabindex="0" aria-label="Open full player">
+    <div id="player-left" class="player-left" role="button" tabindex="0" aria-label="Open full player">
       <div class="player-art" id="deck"><span class="art-mark">SM</span><span id="tapeTitle" hidden>Ballad of the Soul</span><span id="tapeColor" hidden></span></div>
       <div class="player-track"><strong id="now">Select a track</strong><span id="albumname">Ballad of the Soul</span><span class="player-artist">St. Michael</span></div>
     </div>
@@ -1597,7 +1597,6 @@ $('hero-shuffle').onclick=()=>{
 };
 function openFullPlayer(){ $('full-player').hidden=false;document.body.style.overflow='hidden';updateFullPlayer() }
 function closeFullPlayer(){ $('full-player').hidden=true;document.body.style.overflow=''; }
-$('player')?.addEventListener('click',()=>{});
 const playerSection=document.querySelector('section.player');
 playerSection.addEventListener('click',event=>{
  if(event.target.closest('button,input,label,a'))return;
