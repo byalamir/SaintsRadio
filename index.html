@@ -32,7 +32,7 @@
 .eyebrow,.mono{font:10px "Courier New",monospace;letter-spacing:.15em;text-transform:uppercase;color:#d0c4ad}
 .hero-copy .eyebrow{margin:0 0 14px}.artist-hero h1{font-size:clamp(58px,9vw,116px);line-height:.9;letter-spacing:-.075em;font-weight:750;margin:0;color:#fff;text-shadow:0 3px 25px #0006}
 .artist-subtitle{font-size:15px;color:rgba(255,255,255,.83);margin:19px 0 23px;max-width:460px;line-height:1.5}
-.hero-actions{display:flex;gap:10px}.hero-actions button{height:39px;padding:0 21px;border-radius:22px;font-size:13px;font-weight:650;border:1px solid rgba(255,255,255,.5)}.hero-play{background:#f5f4f1;color:#111}.hero-play span{font-size:10px;margin-right:7px}.hero-shuffle{background:rgba(20,20,22,.34);color:#fff;backdrop-filter:blur(14px)}
+.hero-actions{display:flex;align-items:center;gap:12px}.hero-actions button{height:39px;padding:0 21px;border-radius:22px;font-size:13px;font-weight:650;border:1px solid rgba(255,255,255,.5)}.hero-info{width:39px;height:39px!important;display:grid;place-items:center;padding:0!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.55)!important;background:rgba(20,20,22,.34);color:#f5f4f1;backdrop-filter:blur(14px)}.hero-info svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.hero-info:hover{background:rgba(255,255,255,.14)}.hero-play{background:#f5f4f1;color:#111}.hero-play span{font-size:10px;margin-right:7px}.hero-shuffle{background:rgba(20,20,22,.34);color:#fff;backdrop-filter:blur(14px)}
 .artist-meta{font:10px "Courier New",monospace;letter-spacing:.13em;color:#d4d0c9;margin:18px 0 0}.artist-meta span{padding:0 7px;color:var(--gold)}
 .section-tabs{height:58px;display:flex;gap:29px;align-items:center;border-bottom:1px solid var(--line);padding:0 4px}.section-tabs a{height:100%;display:flex;align-items:center;position:relative}.section-tabs a.active{color:#fff}.section-tabs a.active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold)}
 .catalog-section{margin:38px 0 48px}.sectionheading{display:flex;align-items:end;justify-content:space-between;border:0;padding:0 0 17px}.sectionheading>div .eyebrow{margin:0 0 7px}.sectionheading h2{font-size:27px;line-height:1.1;font-weight:700;letter-spacing:-.045em;margin:0}.catalog-count{font:9px "Courier New",monospace;letter-spacing:.12em;color:#85868e}
@@ -1036,6 +1036,16 @@ html,body,.site-shell,.catalog-section,.latest-pin,
 
 /* Dedicated album / single detail sheet */
 .release-view[hidden]{display:none!important}
+.artist-info-view[hidden]{display:none!important}
+.artist-info-view{position:fixed;inset:0;z-index:1060;overflow-y:auto;background:radial-gradient(ellipse at 50% 5%,rgba(106,91,69,.22),transparent 42%),#0b0c10;color:#f5f4f1;animation:release-in .28s ease both}
+.artist-info-inner{width:min(900px,100%);min-height:100%;margin:0 auto;padding:34px 54px 120px}
+.artist-info-content{max-width:720px;margin:clamp(60px,12vh,130px) auto 0}
+.artist-info-content>.eyebrow{color:var(--gold);margin:0 0 14px}
+.artist-info-content h2{margin:0 0 30px;font-size:clamp(42px,7vw,72px);line-height:1;letter-spacing:-.065em}
+.artist-info-bio{color:#c9c8c4;font-size:16px;line-height:1.8;letter-spacing:-.01em}
+.artist-info-bio p{margin:0 0 22px}
+@media(max-width:700px){.artist-info-inner{padding:20px 22px 100px}.artist-info-content{margin-top:clamp(55px,10vh,90px)}.artist-info-content h2{font-size:46px}.artist-info-bio{font-size:15px;line-height:1.75}}
+
 .release-view{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:rgba(7,8,11,.985);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);animation:release-in .28s ease both}
 @keyframes release-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .release-view-inner{width:min(1050px,100%);min-height:100%;margin:0 auto;padding:34px 54px 140px}
@@ -1123,13 +1133,30 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   <section class="artist-hero" id="top" aria-label="St. Michael artist profile">
     <div class="hero-copy" id="overview">
       <img class="hero-logo" src="./saint-michael-logo.jpg" alt="Saint Michael emblem in antique gold with Arabic calligraphy">
-      <div class="hero-actions" aria-label="Playback">
+      <div class="hero-actions" aria-label="Artist information and playback">
+        <button class="hero-info" id="hero-info" type="button" aria-label="Artist information" title="Artist information">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1"/><path d="M12 10.7v5.1M12 7.7h.01"/></svg>
+        </button>
         <button class="hero-play" id="hero-play" type="button" aria-label="Play" title="Play">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 4.9c0-1.15 1.25-1.86 2.24-1.27l12.1 7.1a1.48 1.48 0 0 1 0 2.54l-12.1 7.1c-.99.59-2.24-.12-2.24-1.27V4.9Z"/></svg>
         </button>
         <button class="hero-shuffle" id="hero-shuffle" type="button" aria-label="Shuffle" title="Shuffle">
           <img src="./Icons/shuffle%20button.png" alt="" aria-hidden="true">
         </button>
+      </div>
+    </div>
+  </section>
+  <section id="artist-info-view" class="artist-info-view" hidden aria-modal="true" role="dialog" aria-labelledby="artist-info-title">
+    <div class="artist-info-inner">
+      <button id="artist-info-back" class="release-back" type="button" aria-label="Back to artist page"><span aria-hidden="true">←</span> BACK TO ARTIST</button>
+      <div class="artist-info-content">
+        <p class="eyebrow mono">ABOUT THE ARTIST</p>
+        <h2 id="artist-info-title">St. Michael</h2>
+        <div class="artist-info-bio">
+          <p>Al-Amir Jihad St. Michael (stage name: Saint Michael) is an Afro-Jordanian electronic artist who aims to blend elements of his favorite genres and visual arts into conceptual music for people to enjoy and use in their work however they see fit.</p>
+          <p>Beginning his musical journey in 2016, St. Michael initially produced Hip-Hop and Rap beats inspired by creators such as CXDY and Nick Mira. After struggling to find a signature sound, he turned to other genres for inspiration and eventually fell in love with electronic music.</p>
+          <p>At first, he kept his recordings for himself and his friends, sharing them through Discord. After his friend Zack encouraged him to upload his music to a more traditional platform, the idea for a standalone music page was born. That page is the one you're visiting now.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1556,6 +1583,10 @@ function closeReleaseView(){
  $('release-view').hidden=true;
  document.body.style.overflow='';
 }
+$('artist-info-back').onclick=()=>{ $('artist-info-view').hidden=true;document.body.style.overflow=''; };
+$('hero-info').onclick=()=>{ $('artist-info-view').hidden=false;document.body.style.overflow='hidden'; };
+$('artist-info-view').addEventListener('click',event=>{if(event.target===$('artist-info-view')){$('artist-info-view').hidden=true;document.body.style.overflow='';}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('artist-info-view').hidden){$('artist-info-view').hidden=true;document.body.style.overflow='';}});
 $('release-back').onclick=closeReleaseView;
 $('release-description-toggle').onclick=()=>{
  const album=albums[albumIndex],expanded=$('release-description-text').dataset.expanded==='true';
