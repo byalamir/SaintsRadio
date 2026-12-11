@@ -62,7 +62,7 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
 .artist-hero{margin-bottom:0}
 .latest-pin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;align-items:center;padding:28px 4px 30px;border-bottom:1px solid var(--line)}
 .latest-pin-label{align-self:start;padding-top:5px;color:var(--gold)}
-.latest-feature{display:flex;align-items:center;gap:18px;min-width:0}
+.latest-feature{display:flex;align-items:center;gap:18px;min-width:0;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
 .latest-feature-art{position:relative;flex:0 0 104px;width:104px;aspect-ratio:1;background:radial-gradient(ellipse at 72% 22%,rgba(212,185,139,.65),transparent 28%),linear-gradient(145deg,#655d50,#191b20 66%,#8b7354);border:1px solid rgba(255,255,255,.16);overflow:hidden}
 .latest-feature-art:after{content:none}
 .latest-feature-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -1130,7 +1130,7 @@ html,body,.site-shell,.catalog-section,.latest-pin,
   </section>
   <section class="latest-pin" id="latest-pin" aria-label="Latest release">
     <div class="latest-pin-label mono">LATEST RELEASE</div>
-    <div id="latest-feature" class="latest-feature"></div>
+    <button id="latest-feature" class="latest-feature" type="button" aria-label="Open latest release details"></button>
   </section>
   <section class="catalog-section" id="top-songs-section" aria-label="Top songs">
     <div class="sectionheading"><div><p class="eyebrow mono">SELECTED TRACKS</p><h2>Top Songs</h2></div><span class="catalog-count mono">FROM THE CATALOG</span></div>
