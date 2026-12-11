@@ -1453,8 +1453,7 @@ function render(){
   const copy=document.createElement('div');copy.className='latest-feature-copy';
   const title=document.createElement('strong');title.textContent=latest.title;
   const detail=document.createElement('span');detail.textContent=(latest.isSingle?'Single':'Album')+' · '+dateLabel(latest.releaseDate);
-  const play=document.createElement('button');play.type='button';play.textContent='Play release';play.onclick=()=>{selectAlbum(latest.index).then(()=>selectTrack(0))};
-  copy.append(title,detail,play);feature.append(art,copy);
+  copy.append(title,detail);feature.append(art,copy);feature.onclick=()=>selectAlbum(latest.index);
  }
  const topSongs=albums.flatMap((album,albumIdx)=>album.tracks.map((track,trackIdx)=>({album,albumIdx,track,trackIdx}))).slice(0,12);
  $('top-songs').replaceChildren(...topSongs.map(({album,albumIdx,track,trackIdx})=>{
