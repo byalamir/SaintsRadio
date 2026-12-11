@@ -1050,6 +1050,11 @@ html,body,.site-shell,.catalog-section,.latest-pin,
 .release-view-actions{display:flex;gap:10px;margin-top:25px}
 .release-view-actions button{min-width:108px;padding:11px 20px;border:1px solid rgba(201,173,123,.55);border-radius:24px;background:#e8e3d9;color:#141518;font-size:10px;font-weight:750;letter-spacing:.1em}
 .release-view-actions button+button{background:transparent;color:#e8e3d9}
+.release-description{max-width:760px;margin:-17px 0 38px;padding:0 12px}
+.release-description[hidden]{display:none}
+.release-description-text{margin:0;color:#c4c3c0;font-size:14px;line-height:1.65;letter-spacing:-.01em}
+.release-description-toggle{display:inline-block;margin:8px 0 0;padding:0;border:0;background:none;color:#d7bd91;font-size:12px;font-weight:650}
+.release-description-toggle:hover{color:#f0dfc2}
 .release-track-heading{display:flex;justify-content:space-between;align-items:center;padding:0 12px 12px;border-bottom:1px solid rgba(255,255,255,.15)}
 .release-track-heading .eyebrow{margin:0;color:#a3a4aa;font-size:10px;letter-spacing:.15em}
 #release-track-count{font-size:10px;color:#777981}
@@ -1159,6 +1164,10 @@ html,body,.site-shell,.catalog-section,.latest-pin,
           </div>
         </div>
       </div>
+      <section id="release-description" class="release-description" hidden aria-label="Album description">
+        <p id="release-description-text" class="release-description-text"></p>
+        <button id="release-description-toggle" class="release-description-toggle" type="button" hidden>Read More</button>
+      </section>
       <div class="release-track-heading"><span class="eyebrow mono">TRACKLIST</span><span id="release-track-count" class="mono"></span></div>
       <div id="tracks" class="tracks"></div>
     </div>
@@ -1343,6 +1352,7 @@ const albums=[
  {
   "title": "Before The Image Fades",
   "releaseDate": "2026-12-10",
+  "description": "A private investigator arrives in a seemingly peaceful American town to investigate the disappearance of a beloved young woman. As he questions the people who knew her, he discovers that the town's collective memory is full of contradictions. Everyone has a version of her story, but nobody seems willing to tell the same one twice.",
   "color": "#665b50",
   "cover": "./album-covers/Before%20the%20Image%20Fades%20cover.jpeg",
   "type": "19 tracks / original score",
@@ -1488,6 +1498,20 @@ function render(){
  $('release-view-kind').textContent=activeRelease.isSingle?'SINGLE':'ALBUM';
  $('release-view-title').textContent=activeRelease.title;
  $('release-view-meta').textContent='St. Michael · '+dateLabel(activeRelease.releaseDate)+' · '+activeRelease.tracks.length+' '+(activeRelease.tracks.length===1?'track':'tracks');
+ const description=$('release-description'),descriptionText=$('release-description-text'),descriptionToggle=$('release-description-toggle');
+ if(activeRelease.description){
+  description.hidden=false;
+  descriptionText.textContent=activeRelease.description;
+  descriptionText.dataset.expanded='false';
+  descriptionText.textContent=activeRelease.description.length>100?activeRelease.description.slice(0,100).trimEnd()+'…':activeRelease.description;
+  descriptionToggle.hidden=activeRelease.description.length<=100;
+  descriptionToggle.textContent='Read More';
+ }else{
+  description.hidden=true;
+  descriptionText.textContent='';
+  descriptionText.dataset.expanded='false';
+  descriptionToggle.hidden=true;
+ }
  $('release-track-count').textContent=String(activeRelease.tracks.length).padStart(2,'0')+' TRACKS';
  $('tracks').replaceChildren(...activeRelease.tracks.map((track,i)=>{const button=document.createElement('button');button.className='track';button.setAttribute('aria-pressed',i===trackIndex);button.innerHTML=`<span class="tracknum">${String(i+1).padStart(2,'0')}</span><span class="tracktitle"></span><span class="badge"></span>`;button.querySelector('.tracktitle').textContent=track.title;button.querySelector('.badge').textContent=track.src?'PLAY':'NO AUDIO YET';button.onclick=()=>selectTrack(i);return button}));
  const release=albums[albumIndex].releaseDate;$('deck').style.backgroundImage=`url("${albums[albumIndex].cover}")`;$('deck').style.backgroundSize='cover';$('deck').style.backgroundPosition='center';$('deck').querySelector('.art-mark').hidden=true;$('releaseDate').dateTime=release;$('releaseDate').textContent='Released '+new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release+'T00:00:00Z'));
@@ -1533,6 +1557,12 @@ function closeReleaseView(){
  document.body.style.overflow='';
 }
 $('release-back').onclick=closeReleaseView;
+$('release-description-toggle').onclick=()=>{
+ const album=albums[albumIndex],expanded=$('release-description-text').dataset.expanded==='true';
+ $('release-description-text').dataset.expanded=String(!expanded);
+ $('release-description-text').textContent=expanded?album.description.slice(0,100).trimEnd()+'…':album.description;
+ $('release-description-toggle').textContent=expanded?'Read More':'Read Less';
+};
 $('release-view').addEventListener('click',event=>{if(event.target===$('release-view'))closeReleaseView()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('release-view').hidden)closeReleaseView()});
 $('release-view-play').onclick=()=>{const first=albums[albumIndex].tracks.findIndex(track=>track.src);if(first>=0)selectTrack(first)};
