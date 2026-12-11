@@ -1067,6 +1067,46 @@ html,body,.site-shell,.catalog-section,.latest-pin,
  .release-view .track{padding:16px 4px;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.release-view{animation:none}}
+
+/* Full-screen now-playing experience */
+.player{cursor:pointer}
+.player button,.player input,.player label{cursor:pointer}
+.full-player[hidden]{display:none!important}
+.full-player{position:fixed;inset:0;z-index:1100;overflow-y:auto;background:radial-gradient(ellipse at 50% 5%,rgba(106,91,69,.28),transparent 42%),#0b0c10;color:#f5f4f1;cursor:default;animation:full-player-in .26s ease both}
+@keyframes full-player-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.full-player-top{height:64px;width:min(760px,100%);margin:auto;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.09)}
+.full-player-top>span{font-size:9px;letter-spacing:.18em;color:#a5a5aa}
+.full-player-top button{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#eee}
+.full-player-top button:first-child{font-size:26px}
+.full-player-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.full-player-content{width:min(520px,100%);margin:0 auto;padding:38px 28px 70px}
+.full-player-main{display:flex;flex-direction:column}
+.full-player-cover{display:block;width:min(100%,440px);aspect-ratio:1;object-fit:cover;margin:0 auto 30px;background:#17181d;box-shadow:0 22px 70px rgba(0,0,0,.48)}
+.full-player-track{display:flex;flex-direction:column;gap:7px;min-width:0}
+.full-player-track strong{font-size:clamp(20px,4vw,25px);letter-spacing:-.04em}
+.full-player-track span{font-size:14px;color:#a3a4aa}
+.full-player-scrub{display:grid;grid-template-columns:38px 1fr 38px;gap:12px;align-items:center;margin-top:28px}
+.full-player-scrub span{font:10px "Courier New",monospace;color:#a2a3a8;font-variant-numeric:tabular-nums}
+.full-player-scrub span:last-child{text-align:right}
+.full-player-scrub input{width:100%;accent-color:#d1b98e}
+.full-player-controls{display:flex;align-items:center;justify-content:center;gap:38px;margin:25px 0 5px}
+.full-player-controls button{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:#eee}
+.full-player-controls svg{width:25px;height:25px;fill:currentColor}
+.full-player-controls .full-player-play{width:66px;height:66px;border-radius:50%;background:#eee9df;color:#111318}
+.full-player-controls .full-player-play svg{width:29px;height:29px}
+.full-player-queue{padding-top:6px}
+.full-player-queue-heading{display:flex;justify-content:space-between;align-items:center;padding:0 0 13px;border-bottom:1px solid rgba(255,255,255,.14)}
+.full-player-queue-heading p{margin:0;color:var(--gold);font-size:10px;letter-spacing:.16em}
+.full-player-queue-heading span{font-size:10px;color:#85868e}
+.queue-track{width:100%;display:flex;align-items:center;gap:13px;padding:13px 2px;border:0;border-bottom:1px solid rgba(255,255,255,.07);background:none;text-align:left;color:#eee}
+.queue-track:disabled{opacity:.42;cursor:default}
+.queue-track-art{width:44px;height:44px;flex:0 0 44px;object-fit:cover;background:#191a1f}
+.queue-track-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.queue-track-copy strong{font-size:13px;font-weight:550}
+.queue-track-copy span{font-size:11px;color:#92939a}
+.queue-track-number{font:10px "Courier New",monospace;color:#85868e}
+@media(max-width:600px){.full-player-content{padding:26px 24px 55px}.full-player-cover{width:min(100%,390px);margin-bottom:25px}.full-player-top{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){.full-player{animation:none}}
 </style>
 </head>
 <body>
@@ -1127,8 +1167,8 @@ html,body,.site-shell,.catalog-section,.latest-pin,
     <div class="sectionheading"><div><p class="eyebrow mono">NON-ALBUM RELEASES</p><h2>Singles</h2></div><span class="catalog-count mono">0 SINGLES</span></div>
     <div class="empty-singles">No singles released yet.</div>
   </section>
-  <section class="player" aria-label="Music player">
-    <div class="player-left">
+  <section class="player" aria-label="Music player" title="Open full player">
+    <div class="player-left" role="button" tabindex="0" aria-label="Open full player">
       <div class="player-art" id="deck"><span class="art-mark">SM</span><span id="tapeTitle" hidden>Ballad of the Soul</span><span id="tapeColor" hidden></span></div>
       <div class="player-track"><strong id="now">Select a track</strong><span id="albumname">Ballad of the Soul</span><span class="player-artist">St. Michael</span></div>
     </div>
@@ -1137,6 +1177,25 @@ html,body,.site-shell,.catalog-section,.latest-pin,
       <div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Playback position" disabled><span id="duration">—:—</span></div>
     </div>
     <div class="player-right"><button id="repeat" class="repeat" aria-pressed="false" aria-label="Repeat off. Click to repeat album." title="Repeat">↻</button><label class="volume-control" aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></label></div>
+    <div id="full-player" class="full-player" hidden aria-modal="true" role="dialog" aria-label="Now playing">
+      <div class="full-player-top"><button id="full-player-close" type="button" aria-label="Close player">⌄</button><span class="mono">NOW PLAYING</span><button id="queue-toggle" type="button" aria-label="Show upcoming songs" title="Up Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7M17 14l3 3-3 3"/></svg></button></div>
+      <div class="full-player-content">
+        <div id="full-player-main" class="full-player-main">
+          <img id="full-player-cover" class="full-player-cover" alt="">
+          <div class="full-player-track"><strong id="full-player-title">Select a track</strong><span id="full-player-album">St. Michael</span></div>
+          <div class="full-player-scrub"><span id="full-player-elapsed">0:00</span><input id="full-player-seek" type="range" min="0" max="100" value="0" aria-label="Song position" disabled><span id="full-player-duration">—:—</span></div>
+          <div class="full-player-controls">
+            <button id="full-player-previous" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM19 5v14L8 12z"/></svg></button>
+            <button id="full-player-play" class="full-player-play" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></svg></button>
+            <button id="full-player-next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM5 5v14l11-7z"/></svg></button>
+          </div>
+        </div>
+        <div id="full-player-queue" class="full-player-queue" hidden>
+          <div class="full-player-queue-heading"><p class="eyebrow mono">UP NEXT</p><span id="full-player-queue-count" class="mono"></span></div>
+          <div id="full-player-queue-list"></div>
+        </div>
+      </div>
+    </div>
     <span id="visual-release" hidden>Ballad of the Soul</span><time id="releaseDate" datetime="2026-10-02" hidden>Released October 2, 2026</time><p id="status" class="status" role="status">Choose a release and press play.</p><audio id="audio" preload="metadata"></audio>
   </section>
   
