@@ -1033,6 +1033,40 @@ html,body,.site-shell,.catalog-section,.latest-pin,
 .artist-hero .hero-actions{
   margin-left:8px!important;
 }
+
+/* Dedicated album / single detail sheet */
+.release-view[hidden]{display:none!important}
+.release-view{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:rgba(7,8,11,.985);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);animation:release-in .28s ease both}
+@keyframes release-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.release-view-inner{width:min(1050px,100%);min-height:100%;margin:0 auto;padding:34px 54px 140px}
+.release-back{display:inline-flex;align-items:center;gap:10px;padding:10px 0;border:0;background:none;color:#b8b8bd;font:10px "Courier New",monospace;letter-spacing:.13em}
+.release-back span{font-size:20px;color:var(--gold)}
+.release-view-heading{display:flex;align-items:flex-end;gap:34px;margin:42px 0 48px}
+.release-view-cover{display:block;width:min(31vw,290px);aspect-ratio:1;object-fit:cover;background:#17181d;box-shadow:0 18px 65px rgba(0,0,0,.45)}
+.release-view-copy{min-width:0;padding-bottom:5px}
+.release-view-copy .eyebrow{color:var(--gold);font-size:10px;letter-spacing:.15em}
+.release-view-copy h2{margin:12px 0 8px;font-size:clamp(30px,5vw,54px);line-height:1.04;letter-spacing:-.055em}
+.release-view-meta{margin:0;color:#a3a4aa;font-size:13px}
+.release-view-actions{display:flex;gap:10px;margin-top:25px}
+.release-view-actions button{min-width:108px;padding:11px 20px;border:1px solid rgba(201,173,123,.55);border-radius:24px;background:#e8e3d9;color:#141518;font-size:10px;font-weight:750;letter-spacing:.1em}
+.release-view-actions button+button{background:transparent;color:#e8e3d9}
+.release-track-heading{display:flex;justify-content:space-between;align-items:center;padding:0 12px 12px;border-bottom:1px solid rgba(255,255,255,.15)}
+.release-track-heading .eyebrow{margin:0;color:#a3a4aa;font-size:10px;letter-spacing:.15em}
+#release-track-count{font-size:10px;color:#777981}
+.release-view .tracks{max-width:none}
+.release-view .track{padding:17px 12px;font-size:14px}
+.release-view .track[aria-pressed=true] .tracktitle{color:var(--gold)}
+@media(max-width:700px){
+ .release-view-inner{padding:20px 22px 125px}
+ .release-view-heading{align-items:center;flex-direction:column;gap:22px;margin:34px 0 34px}
+ .release-view-cover{width:min(68vw,290px)}
+ .release-view-copy{width:100%;text-align:center}
+ .release-view-copy h2{font-size:32px}
+ .release-view-actions{justify-content:center}
+ .release-track-heading{padding-left:4px;padding-right:4px}
+ .release-view .track{padding:16px 4px;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.release-view{animation:none}}
 </style>
 </head>
 <body>
@@ -1070,7 +1104,25 @@ html,body,.site-shell,.catalog-section,.latest-pin,
     <div class="sectionheading"><div><p class="eyebrow mono">FULL DISCOGRAPHY</p><h2>Albums</h2></div><span class="catalog-count mono">02 ALBUMS</span></div>
     <div id="albums" class="albums"></div>
   </section>
-  <div id="tracks" class="tracks" hidden></div>
+  <section id="release-view" class="release-view" hidden aria-modal="true" role="dialog" aria-labelledby="release-view-title">
+    <div class="release-view-inner">
+      <button id="release-back" class="release-back" type="button" aria-label="Back to artist page"><span aria-hidden="true">←</span> BACK TO ARTIST</button>
+      <div class="release-view-heading">
+        <img id="release-view-cover" class="release-view-cover" alt="">
+        <div class="release-view-copy">
+          <p id="release-view-kind" class="eyebrow mono">ALBUM</p>
+          <h2 id="release-view-title"></h2>
+          <p id="release-view-meta" class="release-view-meta"></p>
+          <div class="release-view-actions">
+            <button id="release-view-play" type="button">PLAY</button>
+            <button id="release-view-shuffle" type="button">SHUFFLE</button>
+          </div>
+        </div>
+      </div>
+      <div class="release-track-heading"><span class="eyebrow mono">TRACKLIST</span><span id="release-track-count" class="mono"></span></div>
+      <div id="tracks" class="tracks"></div>
+    </div>
+  </section>
   <section class="catalog-section" id="singles-section" aria-label="Singles">
     <div class="sectionheading"><div><p class="eyebrow mono">NON-ALBUM RELEASES</p><h2>Singles</h2></div><span class="catalog-count mono">0 SINGLES</span></div>
     <div class="empty-singles">No singles released yet.</div>
@@ -1372,22 +1424,42 @@ function render(){
  }));
  if(!singlesGrid.parentElement)$('singles-section').append(singlesGrid);
  $('singles-section').querySelector('.catalog-count').textContent=singles.length+' SINGLES';
- $('tracks').replaceChildren(...albums[albumIndex].tracks.map((track,i)=>{const button=document.createElement('button');button.className='track';button.setAttribute('aria-pressed',i===trackIndex);button.innerHTML=`<span class="tracknum">${String(i+1).padStart(2,'0')}</span><span class="tracktitle"></span><span class="badge"></span>`;button.querySelector('.tracktitle').textContent=track.title;button.querySelector('.badge').textContent=track.src?'PLAY':'NO AUDIO YET';button.onclick=()=>selectTrack(i);return button}));
+ const activeRelease=albums[albumIndex];
+ $('release-view-cover').src=activeRelease.cover;$('release-view-cover').alt=activeRelease.title+' cover art';
+ $('release-view-kind').textContent=activeRelease.isSingle?'SINGLE':'ALBUM';
+ $('release-view-title').textContent=activeRelease.title;
+ $('release-view-meta').textContent='St. Michael · '+dateLabel(activeRelease.releaseDate)+' · '+activeRelease.tracks.length+' '+(activeRelease.tracks.length===1?'track':'tracks');
+ $('release-track-count').textContent=String(activeRelease.tracks.length).padStart(2,'0')+' TRACKS';
+ $('tracks').replaceChildren(...activeRelease.tracks.map((track,i)=>{const button=document.createElement('button');button.className='track';button.setAttribute('aria-pressed',i===trackIndex);button.innerHTML=`<span class="tracknum">${String(i+1).padStart(2,'0')}</span><span class="tracktitle"></span><span class="badge"></span>`;button.querySelector('.tracktitle').textContent=track.title;button.querySelector('.badge').textContent=track.src?'PLAY':'NO AUDIO YET';button.onclick=()=>selectTrack(i);return button}));
  const release=albums[albumIndex].releaseDate;$('deck').style.backgroundImage=`url("${albums[albumIndex].cover}")`;$('deck').style.backgroundSize='cover';$('deck').style.backgroundPosition='center';$('deck').querySelector('.art-mark').hidden=true;$('releaseDate').dateTime=release;$('releaseDate').textContent='Released '+new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release+'T00:00:00Z'));
  $('albumname').textContent=albums[albumIndex].title;$('visual-release').textContent=albums[albumIndex].title;$('tapeTitle').textContent=albums[albumIndex].title;$('tapeColor').setAttribute('fill',albums[albumIndex].color);
 }
 function clearAudio(){audio.pause();audio.removeAttribute('src');audio.load();$('seek').disabled=true;$('seek').value=0;$('elapsed').textContent='0:00';$('duration').textContent='—:—'}
+function closeReleaseView(){
+ $('release-view').hidden=true;
+ document.body.style.overflow='';
+}
+$('release-back').onclick=closeReleaseView;
+$('release-view').addEventListener('click',event=>{if(event.target===$('release-view'))closeReleaseView()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('release-view').hidden)closeReleaseView()});
+$('release-view-play').onclick=()=>{const first=albums[albumIndex].tracks.findIndex(track=>track.src);if(first>=0)selectTrack(first)};
+$('release-view-shuffle').onclick=()=>{
+ const available=albums[albumIndex].tracks.map((track,trackIdx)=>({albumIdx:albumIndex,trackIdx,track})).filter(item=>item.track.src);
+ if(!available.length)return;
+ for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]]}
+ shuffleQueue=available;shufflePosition=0;playShuffleItem(0);
+};
 async function selectAlbum(i,keepShuffle=false){
  if(swapping)return;
  if(!keepShuffle)shuffleQueue=null;
  const changed=i!==albumIndex;
  if(changed){swapping=true;audio.pause();clearAudio();albumIndex=i;trackIndex=-1;}
  render();
- $('tracks').hidden=false;
+ $('release-view').hidden=false;
+ document.body.style.overflow='hidden';
  $('now').textContent='Choose a track';
  $('status').textContent='Select a track from '+albums[albumIndex].title+'.';
  if(changed)swapping=false;
- requestAnimationFrame(()=>$('tracks').scrollIntoView({behavior:'smooth',block:'start'}));
 }
 async function selectTrack(i,keepShuffle=false){
  if(swapping)return;
