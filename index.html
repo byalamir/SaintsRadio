@@ -1122,6 +1122,47 @@ html,body,.site-shell,.catalog-section,.latest-pin,
 .queue-track-number{font:10px "Courier New",monospace;color:#85868e}
 @media(max-width:600px){.full-player-content{padding:26px 24px 55px}.full-player-cover{width:min(100%,390px);margin-bottom:25px}.full-player-top{padding:0 20px}}
 @media(prefers-reduced-motion:reduce){.full-player{animation:none}}
+
+/* Keep the artist info control circular, matching the shuffle control's glass button */
+.artist-hero .hero-actions button#hero-info{
+  width:54px!important;
+  min-width:54px!important;
+  max-width:54px!important;
+  height:54px!important;
+  min-height:54px!important;
+  max-height:54px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  display:grid!important;
+  place-items:center!important;
+}
+.artist-hero .hero-actions button#hero-info svg{
+  width:22px!important;height:22px!important;
+}
+.artist-info-facts{
+  display:flex;
+  gap:38px;
+  margin:-5px 0 30px;
+  padding:18px 0;
+  border-top:1px solid rgba(255,255,255,.12);
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.artist-info-fact .mono{
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:.16em;
+}
+.artist-info-fact p{
+  margin:8px 0 0;
+  color:#f0eee8;
+  font-size:15px;
+  letter-spacing:.01em;
+}
+@media(max-width:700px){
+  .artist-info-facts{margin-bottom:25px;padding:16px 0}
+}
+
 </style>
 </head>
 <body>
@@ -1152,6 +1193,12 @@ html,body,.site-shell,.catalog-section,.latest-pin,
       <div class="artist-info-content">
         <p class="eyebrow mono">ABOUT THE ARTIST</p>
         <h2 id="artist-info-title">St. Michael</h2>
+        <div class="artist-info-facts" aria-label="Artist details">
+          <div class="artist-info-fact">
+            <span class="mono">BORN</span>
+            <p>September 14, 2000</p>
+          </div>
+        </div>
         <div class="artist-info-bio">
           <p>Al-Amir Jihad St. Michael (stage name: Saint Michael) is an Afro-Jordanian electronic artist who aims to blend elements of his favorite genres and visual arts into conceptual music for people to enjoy and use in their work however they see fit.</p>
           <p>Beginning his musical journey in 2016, St. Michael initially produced Hip-Hop and Rap beats inspired by creators such as CXDY and Nick Mira. After struggling to find a signature sound, he turned to other genres for inspiration and eventually fell in love with electronic music.</p>
