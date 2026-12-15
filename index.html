@@ -1089,6 +1089,12 @@ html,body,.site-shell,.catalog-section,.latest-pin,
 .full-player[hidden]{display:none!important}
 .full-player{position:fixed;inset:0;z-index:1100;overflow-y:auto;background:radial-gradient(ellipse at 50% 5%,rgba(106,91,69,.28),transparent 42%),#0b0c10;color:#f5f4f1;cursor:default;animation:full-player-in .26s ease both}
 @keyframes full-player-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.full-player-volume{display:flex;align-items:center;justify-content:center;gap:12px;margin:25px auto 0;color:#a2a3a8;font:9px "Courier New",monospace;letter-spacing:.16em}
+.full-player-volume svg{width:17px;height:17px;fill:currentColor;flex:none}
+.full-player-volume input{width:min(220px,55vw);accent-color:#d1b98e}
+.full-player-content{padding-bottom:130px}
+@media(max-width:760px){.player{z-index:1200!important}.full-player-content{padding-bottom:150px}.full-player-volume{margin-top:20px}}
+
 .full-player-top{height:64px;width:min(760px,100%);margin:auto;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.09)}
 .full-player-top>span{font-size:9px;letter-spacing:.18em;color:#a5a5aa}
 .full-player-top button{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#eee}
@@ -1284,6 +1290,11 @@ html,body,.site-shell,.catalog-section,.latest-pin,
             <button id="full-player-play" class="full-player-play" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></svg></button>
             <button id="full-player-next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM5 5v14l11-7z"/></svg></button>
           </div>
+          <label class="full-player-volume" for="full-player-volume">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+            <span>VOLUME</span>
+            <input id="full-player-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+          </label>
         </div>
         <div id="full-player-queue" class="full-player-queue" hidden>
           <div class="full-player-queue-heading"><p class="eyebrow mono">UP NEXT</p><span id="full-player-queue-count" class="mono"></span></div>
@@ -1613,6 +1624,7 @@ function updateFullPlayer(){
  $('full-player-duration').textContent=Number.isFinite(audio.duration)?time(audio.duration):'—:—';
  $('full-player-seek').disabled=!Number.isFinite(audio.duration);
  $('full-player-seek').value=Number.isFinite(audio.duration)&&audio.duration>0?audio.currentTime/audio.duration*100:0;
+ $('full-player-volume').value=String(audio.volume);
  const upcoming=[];
  if(shuffleQueue){
   for(let p=shufflePosition+1;p<shuffleQueue.length;p++)upcoming.push(shuffleQueue[p]);
@@ -1747,7 +1759,7 @@ $('next').onclick=()=>{
  let i=trackIndex+1;while(i<tracks.length&&!tracks[i].src)i++;
  if(i<tracks.length)selectTrack(i);
 };
-$('volume').oninput=e=>audio.volume=Number(e.target.value);$('seek').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/100};
+$('volume').oninput=e=>{audio.volume=Number(e.target.value);$('full-player-volume').value=e.target.value};$('full-player-volume').oninput=e=>{audio.volume=Number(e.target.value);$('volume').value=e.target.value};$('seek').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/100};
 const time=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 audio.onloadedmetadata=()=>{if(Number.isFinite(audio.duration)){$('duration').textContent=time(audio.duration);$('seek').disabled=false}updateFullPlayer()};
 audio.ontimeupdate=()=>{$('elapsed').textContent=time(audio.currentTime);if(audio.duration)$('seek').value=audio.currentTime/audio.duration*100;if(!$('full-player').hidden)updateFullPlayer()};
