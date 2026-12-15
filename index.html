@@ -1093,8 +1093,7 @@ html,body,.site-shell,.catalog-section,.latest-pin,
 .full-player-volume svg{width:17px;height:17px;fill:currentColor;flex:none}
 .full-player-volume input{width:min(220px,55vw);accent-color:#d1b98e}
 .full-player-content{padding-bottom:130px}
-.full-player[hidden]~.player{z-index:1200!important}
-.full-player:not([hidden])~.player{z-index:30!important;visibility:hidden;pointer-events:none}
+.player.full-player-open{visibility:hidden;pointer-events:none}
 @media(max-width:760px){.full-player-content{padding-bottom:150px}.full-player-volume{margin-top:20px}}
 
 .full-player-top{height:64px;width:min(760px,100%);margin:auto;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.09)}
@@ -1726,8 +1725,8 @@ $('hero-shuffle').onclick=()=>{
  for(let i=shuffleQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffleQueue[i],shuffleQueue[j]]=[shuffleQueue[j],shuffleQueue[i]];}
  playShuffleItem(0);
 };
-function openFullPlayer(){ $('full-player').hidden=false;document.body.style.overflow='hidden';updateFullPlayer() }
-function closeFullPlayer(){ $('full-player').hidden=true;document.body.style.overflow=''; }
+function openFullPlayer(){ $('player-left').closest('.player').classList.add('full-player-open');$('full-player').hidden=false;document.body.style.overflow='hidden';updateFullPlayer() }
+function closeFullPlayer(){ $('full-player').hidden=true;$('player-left').closest('.player').classList.remove('full-player-open');document.body.style.overflow=''; }
 const playerSection=document.querySelector('section.player');
 playerSection.addEventListener('click',event=>{
  if(event.target.closest('button,input,label,a'))return;
